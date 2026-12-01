@@ -416,6 +416,17 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
  #bottle .foot{left:auto;right:auto;bottom:auto}
 }
 #fin .mv.k{translate:0 calc(var(--pw)*.45)}
+
+/* 影片下方：循環、放大 */
+.fctl{display:flex;justify-content:center;gap:12px;margin:22px auto 0;max-width:1280px}
+.fctl button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:24px;border:1px solid #f6eee038;color:var(--ink);font-size:14px;letter-spacing:.12em;transition:background .25s,border-color .25s,color .25s}
+.fctl button:hover{background:#f6eee014;border-color:var(--gold)}
+.fctl button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#d6b88a14}
+.fctl i{width:16px;height:16px;position:relative;flex:none}
+.ic-loop{border:1.5px solid currentColor;border-radius:50%;border-top-color:transparent}
+.ic-loop::after{content:"";position:absolute;right:-1px;top:-3px;border:4px solid transparent;border-left-color:currentColor;transform:rotate(-30deg)}
+.ic-full::before,.ic-full::after{content:"";position:absolute;width:6px;height:6px;border:1.5px solid currentColor}
+.ic-full::before{left:0;top:0;border-right:0;border-bottom:0}.ic-full::after{right:0;bottom:0;border-left:0;border-top:0}
 </style>
 
 <div id="track"><div id="stage">
@@ -627,6 +638,7 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
 <section class="sec" id="film" style="padding-top:0">
  <p class="eb rv">FILM</p><h2 class="rv">完整影片</h2>
  <video class="film rv" src="v/film.mp4" controls playsinline preload="none" poster="img/plate2.webp"></video>
+ <div class="fctl rv"><button type="button" id="floop" aria-pressed="false"><i class="ic-loop" aria-hidden="true"></i><span>循環播放</span></button><button type="button" id="ffull"><i class="ic-full" aria-hidden="true"></i><span>放大觀看</span></button></div>
 </section>
 
 <footer><svg viewBox="0 0 100 64" aria-hidden="true"><path d="M100.0 0.7L96.2 4.0L91.6 7.2L87.2 9.4L80.1 11.7L75.8 12.5L69.5 13.2L53.3 13.0L49.0 13.3L42.4 14.4L38.1 15.7L33.1 17.8L28.8 20.1L25.3 22.5L18.0 28.8L12.5 35.5L8.9 41.0L7.9 43.2L12.3 39.4L18.8 35.0L26.1 31.5L32.8 29.3L37.8 28.2L44.1 27.4L60.6 27.3L65.5 26.8L70.7 25.7L77.5 23.3L82.3 20.9L85.9 18.5L91.6 13.5L96.5 7.2ZM90.8 23.3L83.4 29.3L78.0 32.6L72.8 35.0L65.2 37.4L57.3 38.6L36.5 39.0L30.7 39.8L22.8 42.1L17.9 44.5L16.6 45.5L15.8 45.6L8.9 51.1L4.4 56.0L4.1 56.8L1.9 59.7L0.0 63.3L3.3 60.5L6.8 58.1L11.4 55.7L17.7 53.5L22.9 52.4L30.2 51.9L34.6 51.9L41.1 52.4L51.1 52.3L58.1 51.0L65.2 48.5L73.1 44.2L79.1 39.4L82.6 36.0L82.6 35.6L87.0 30.3L89.2 26.6Z"/></svg><div class="b">岫本</div><p>岫：山中出雲之處</p><p style="margin-top:22px">設計　林煜宸　|　指導　劉英傑 老師<br>長庚大學 工業設計學系 三年級</p><p class="note" style="margin-top:32px">概念設計示意，不代表實際功效。人物與部分場景為 AI 生成。</p></footer>
@@ -828,4 +840,8 @@ $('#hero .mv.k').addEventListener('loadedmetadata',e=>{e.target.currentTime=1});
 size();addEventListener('resize',size);sy=goal=setY=scrollY;requestAnimationFrame(frame);
 window.__go=(id,t)=>go(id,t,false);
 })();
+
+{const fv=document.querySelector('video.film'),lb=document.getElementById('floop'),fb=document.getElementById('ffull');
+ if(fv&&lb&&fb){lb.onclick=()=>{fv.loop=!fv.loop;lb.setAttribute('aria-pressed',fv.loop);lb.querySelector('span').textContent=fv.loop?'循環播放中':'循環播放';if(fv.loop&&fv.paused)fv.play().catch(()=>{})};
+ fb.onclick=()=>{const r=fv.requestFullscreen||fv.webkitRequestFullscreen||fv.webkitEnterFullscreen;if(r)r.call(fv);if(fv.paused)fv.play().catch(()=>{})}}}
 </script>
