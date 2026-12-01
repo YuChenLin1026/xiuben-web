@@ -427,6 +427,71 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
 .ic-loop::after{content:"";position:absolute;right:-1px;top:-3px;border:4px solid transparent;border-left-color:currentColor;transform:rotate(-30deg)}
 .ic-full::before,.ic-full::after{content:"";position:absolute;width:6px;height:6px;border:1.5px solid currentColor}
 .ic-full::before{left:0;top:0;border-right:0;border-bottom:0}.ic-full::after{right:0;bottom:0;border-left:0;border-top:0}
+
+/* ===== 使用流程 ===== */
+#use{background:#070605}
+#use .us{position:absolute;inset:0;opacity:0;overflow:hidden}
+#use .us img{width:100%;height:100%;object-fit:cover;will-change:scale}
+#use .ugrad{position:absolute;inset:0;background:linear-gradient(90deg,#070605e6 0%,#070605a0 30%,#07060500 58%),linear-gradient(0deg,#070605d9 0%,#07060500 38%)}
+#use .uhd{position:absolute;left:calc(var(--side) + var(--gl) - 16px);top:9svh}
+#use .uhd h2{font-size:clamp(26px,2.8vw,44px)}
+#use .ut{position:absolute;left:calc(var(--side) + var(--gl) - 16px);bottom:calc(9svh + 70px);width:min(34vw,460px);height:0}
+#use .ub{position:absolute;left:0;right:0;bottom:0}
+#use .un{display:block;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:clamp(38px,4vw,64px);line-height:1;margin-bottom:.25em;font-weight:300}
+#use .ub h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,42px);letter-spacing:.1em}
+#use .ub .p{margin-top:.5em}
+#use .ubar{position:absolute;left:calc(var(--side) + var(--gl) - 16px);right:calc(var(--side) + 24px);bottom:6svh;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;padding:0}
+#use .ubar i{display:block;height:2px;background:#ffffff26;overflow:hidden}
+#use .ubar b{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+#use .ubar span{display:block;margin-top:10px;font-size:13px;letter-spacing:.2em;color:#F6EEE0;opacity:.4;transition:opacity .35s}
+#use .ubar li.on span{opacity:1}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+ #use .us img{height:60svh}#use .us::after{content:"";position:absolute;left:0;right:0;top:40svh;height:20svh;background:linear-gradient(#07060500,#070605)}
+ #use .ugrad{background:none}
+ #use .uhd{top:5svh;left:20px}#use .uhd h2{font-size:24px}#use .uhd h2 br{display:none}
+ #use .ut{left:20px;right:20px;width:auto;top:calc(60svh + 10px);bottom:auto}#use .ub{top:0;bottom:auto}
+ #use .un{font-size:36px}#use .ub h3{font-size:26px}
+ #use .ubar{left:20px;right:20px;bottom:4svh;gap:8px}#use .ubar span{font-size:11px;letter-spacing:.06em}
+}
+
+/* ===== 現有產品的缺點：四張直式大圖並排，文字疊在照片下方、各行對齊 ===== */
+#pain{background:#0a0908;--gap:clamp(10px,1.1vw,18px);--pad:clamp(16px,1.5vw,26px)}
+#pain .phd{position:absolute;left:calc(var(--side) + var(--gl) - 16px);right:calc(var(--side) + 24px);top:8svh}
+#pain .phd h2{font-size:clamp(26px,2.9vw,48px)}
+#pain .pgrid{--gw:min(calc(100vw - 2*var(--side) - var(--gl) - 24px),1560px);--pw:calc((var(--gw) - 3*var(--gap))/4);
+ position:absolute;left:calc(var(--side) + var(--gl) - 16px);width:var(--gw);top:calc(8svh + clamp(64px,7.5vw,112px));bottom:7svh;display:flex;gap:var(--gap)}
+#pain .pc{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:4px;background:#151311;transition:flex-grow .7s cubic-bezier(.2,.7,.2,1)}
+#pain .pgrid:hover .pc{flex-grow:.93}
+#pain .pgrid .pc:hover{flex-grow:1.22}
+#pain .pt{position:absolute;inset:0;margin:0}
+#pain .pt img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.8) brightness(.92);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+#pain .pc:hover .pt img{transform:scale(1.07)}
+#pain .pt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a090800 30%,#0a0908b3 58%,#0a0908f2 100%)}
+#pain .pt figcaption{position:absolute;right:10px;top:8px;font-size:10.5px;letter-spacing:.06em;color:#fff;opacity:.6;text-shadow:0 1px 6px #000c;z-index:1}
+#pain .ov{position:absolute;left:var(--pad);bottom:var(--pad);width:calc(var(--pw)*.93 - 2*var(--pad))}
+#pain .pn{display:block;height:28px;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:24px;line-height:28px;font-weight:300}
+#pain .pc h3{height:1.5em;margin-top:6px;font-family:var(--serif);font-weight:400;font-size:min(clamp(17px,1.4vw,23px),calc((var(--pw)*.93 - 2*var(--pad))/11.4));line-height:1.5;letter-spacing:.08em;color:#F6EEE0;white-space:nowrap}
+#pain .pd{height:calc(1.2em + 3*1.7em);margin-top:12px;color:#B9B1A3;font-size:clamp(12px,.88vw,14px);line-height:1.7;letter-spacing:.04em}
+#pain .pd b{display:block;height:1.2em;line-height:1.2em;font-weight:400;color:#8d867b;font-size:11px;letter-spacing:.3em}
+#pain .sol{margin-top:12px}
+#pain .sol i{display:block;height:1px;background:var(--gold);transform-origin:left;transform:scaleX(0);margin-bottom:12px}
+#pain .sol p{height:calc(1.2em + 2*1.65em);color:#F6EEE0;font-size:clamp(12.5px,.95vw,15px);line-height:1.65;letter-spacing:.04em}
+#pain .sol span{display:block;height:1.2em;line-height:1.2em;color:var(--gold);font-size:11px;letter-spacing:.3em}
+@media (max-height:620px) and (min-aspect-ratio:4/5){#pain .pd b,#pain .sol span{display:none}#pain .pd{height:calc(3*1.7em);margin-top:8px}#pain .sol p{height:calc(2*1.65em)}#pain .pgrid{bottom:5svh}}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+ #pain .phd{left:20px;right:20px;top:5svh}#pain .phd h2{font-size:24px}
+ #pain .pgrid{left:20px;right:20px;width:auto;top:calc(5svh + 84px);bottom:4svh;flex-direction:column;--pw:calc(100vw - 40px)}
+ #pain .pgrid:hover .pc,#pain .pgrid .pc:hover{flex-grow:1}
+ #pain .pt::after{background:linear-gradient(90deg,#0a0908f0 0%,#0a0908b0 55%,#0a090820 100%)}
+ #pain .pt figcaption{display:none}
+ #pain .ov{left:16px;bottom:auto;top:50%;transform:translateY(-50%);width:62%}
+ #pain .pn{height:22px;font-size:18px;line-height:22px}
+ #pain .pc h3{font-size:17px;margin-top:2px}
+ #pain .pd{display:none}
+ #pain .sol{margin-top:6px}#pain .sol i{display:none}
+ #pain .sol p{height:auto;font-size:12.5px}#pain .sol span{display:none}
+}
+@media (max-width:760px) and (max-height:640px){#pain .pn{display:none}#pain .sol p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pain .ov{width:80%}}
 </style>
 
 <div id="track"><div id="stage">
@@ -441,7 +506,17 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
  <div class="cue">往下滑<i></i></div>
 </section>
 
-<section class="ch" id="feat" aria-label="四大特色">
+<section class="ch" id="pain" aria-label="現有產品的缺點">
+ <div class="phd"><p class="eb">現有產品的缺點</p><h2>霧化這件事，一直不夠貼心</h2></div>
+ <div class="pgrid">
+  <div class="pc"><figure class="pt"><img src="img/pm1.webp" alt="孩子戴著面罩，使用接著長軟管的卡通造型霧化機" loading="lazy"><figcaption>圖片來源：網路分享文</figcaption></figure><div class="ov"><span class="pn">01</span><h3>要戴面罩，外型不好看</h3><p class="pd"><b>現有產品</b>面罩勒在臉上、接著長軟管，機身像醫療器材。</p><div class="sol"><i></i><p><span>岫本　特色 02</span>不用面罩，導流罩隔空吸霧；外型像一件擺飾。</p></div></div></div>
+  <div class="pc"><figure class="pt"><img src="img/pm2.webp" alt="霧化器的面罩、軟管、藥杯與各種接頭" loading="lazy"><figcaption>圖片來源：網路分享文</figcaption></figure><div class="ov"><span class="pn">02</span><h3>零件多</h3><p class="pd"><b>現有產品</b>面罩、軟管、藥杯、接頭分開放，每次都要組裝、清洗。</p><div class="sol"><i></i><p><span>岫本　特色 03</span>一瓶一次倒插旋入，碰到藥的整組拔出來洗。</p></div></div></div>
+  <div class="pc"><figure class="pt"><img src="img/pm3.webp" alt="孩子用接著軟管的機器沖洗鼻子，前面放著接水的盆子" loading="lazy"><figcaption>圖片來源：網路分享文</figcaption></figure><div class="ov"><span class="pn">03</span><h3>用途有限且單一</h3><p class="pd"><b>現有產品</b>把生理食鹽水或醫師開的藥水打成霧，或沖洗鼻腔，一台只做這件事。</p><div class="sol"><i></i><p><span>岫本　四款藥瓶</span>四款草本配方藥瓶；換一瓶，就換一種功效。</p></div></div></div>
+  <div class="pc"><figure class="pt"><img src="img/pn4.webp" alt="大人彎腰駝背，湊近桌上矮矮的霧化機" loading="lazy"></figure><div class="ov"><span class="pn">04</span><h3>高度不適合每個人</h3><p class="pd"><b>現有產品</b>高度固定，孩子、大人、長輩共用，總有人得彎腰駝背。</p><div class="sol"><i></i><p><span>岫本　特色 01</span>三段伸縮 250／300／350 mm，全家都剛好。</p></div></div></div>
+ </div>
+</section>
+
+ <section class="ch" id="feat" aria-label="四大特色">
  <div class="fhd"><p class="eb">產品特色</p><h2>四個設計，讓每天的十分鐘更簡單</h2></div>
  <div class="fgrid">
   <div class="fc c1"><img src="img/f1.webp?v=2" alt="三台岫本由低到高排列，示意三段伸縮"><div class="fx"><span class="fn">01</span><b>三段伸縮機身</b><p>孩子、大人、長輩，<br>都調得到剛好的高度</p></div></div>
@@ -495,7 +570,7 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
 
 <section class="ch" id="dock" aria-label="一瓶一次">
  <canvas class="seq" role="img" aria-label="藥瓶開蓋、倒轉、旋入機身，再套上導流罩"></canvas>
- <div class="txt"><p class="eb">03　一瓶一次・倒插旋入</p><h2>一瓶，<br>一次的份量</h2><ol class="steps go" data-c="dock" data-t="1.2,3,5.2,8,9.3" style="margin-top:1.2em"><li><button>轉開瓶蓋</button></li><li><button>倒過來</button></li><li><button>旋入瓶座</button></li><li><button>套上導流罩</button></li><li><button>燈亮，開始</button></li></ol></div>
+ <div class="txt"><p class="eb">03　一瓶一次・倒插旋入</p><h2>一瓶，<br>一次的份量</h2><p class="p">藥液出廠就封在 6 mL 小瓶，倒過來旋入瓶座就完成。不用量、不用倒，一滴也不灑。</p></div>
 </section>
 
 <section class="ch" id="bottle" aria-label="四款藥瓶">
@@ -591,6 +666,16 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
  <p class="note ap-n">示意畫面</p>
 </section>
 
+ <section class="ch" id="use" aria-label="使用流程">
+ <div class="us"><img src="img/u1.webp" alt="雙手轉開岫本藥瓶的瓶蓋" loading="lazy"></div><div class="us"><img src="img/u2.webp" alt="手機掃描藥瓶，畫面顯示清嵐配方" loading="lazy"></div><div class="us"><img src="img/u3.webp" alt="藥瓶倒過來旋入岫本的瓶座" loading="lazy"></div><div class="us"><img src="img/u4.webp" alt="孩子在書桌前靠近導流罩吸霧" loading="lazy"></div>
+ <div class="ugrad"></div>
+ <div class="uhd"><p class="eb">使用流程</p><h2>四個步驟，<br>十分鐘的安心</h2></div>
+ <div class="ut"><div class="ub"><span class="un">01</span><h3>取出藥瓶</h3><p class="p">轉開瓶蓋，一瓶就是一次的量。</p></div><div class="ub"><span class="un">02</span><h3>手機掃描</h3><p class="p">掃描瓶身 QR code，辨識今天的配方。</p></div><div class="ub"><span class="un">03</span><h3>倒插旋入</h3><p class="p">瓶口朝下旋入卡住，準備開始霧化。</p></div><div class="ub"><span class="un">04</span><h3>安心吸霧</h3><p class="p">臉靠近導流罩，十分鐘安心呼吸。</p></div></div>
+ <ol class="ubar"><li><i><b></b></i><span>01　取出藥瓶</span></li><li><i><b></b></i><span>02　手機掃描</span></li><li><i><b></b></i><span>03　倒插旋入</span></li><li><i><b></b></i><span>04　安心吸霧</span></li></ol>
+</section>
+
+ 
+
 
 
 <section class="ch" id="scene" aria-label="家裡的四個地方">
@@ -653,7 +738,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=
 const win=(t,a,b,c,d)=>Math.min(seg(t,a,b),1-seg(t,c,d));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 每段長度：滾輪幾格
-const PLAN=[['hero',7,'首頁'],['feat',6,'特色'],['why',5,'理念'],['evo',12,'歷程'],['form',8,'造型'],['height',11,'高度與導流罩'],['people',9,'一家人'],['dock',11,'一瓶一次'],['bottle',5,'四款藥瓶'],['flow',11,'腳環進氣'],['parts',20,'拆解'],['wash',6,'拆洗'],['appf',10,'APP 功能'],['app',7,'親手試試'],['scene',9,'家裡'],['fin',6,'兩款']];
+const PLAN=[['hero',7,'首頁'],['pain',7,'現有缺點'],['feat',6,'特色'],['why',5,'理念'],['evo',12,'歷程'],['form',8,'造型'],['height',11,'高度與導流罩'],['people',9,'一家人'],['dock',11,'一瓶一次'],['bottle',5,'四款藥瓶'],['flow',11,'腳環進氣'],['parts',20,'拆解'],['wash',6,'拆洗'],['appf',10,'APP 功能'],['app',7,'親手試試'],['use',10,'使用流程'],['scene',9,'家裡'],['fin',6,'兩款']];
 let acc=0;const C={};PLAN.forEach(([id,n])=>{C[id]={id,a:acc,n,el:$('#'+id)};acc+=n});
 const TOT=acc,track=$('#track'),stage=$('#stage');let lw=-1,U=100,VW=0,VH=0,port=false;
 function size(){VW=stage.clientWidth;VH=stage.clientHeight;port=VW<=760||VW/VH<.8;if(VW!==lw){lw=VW;U=port?cl(VH*.15,100,140):100};track.style.height=(TOT*U+VH)+'px';Object.values(S).forEach(s=>s.size());const pw_=$('.pw');if(pw_){const ps=port?Math.min(VW*.6/300,VH*.68/620):Math.min(VH*.8/620,VW*.24/300);pw_.style.setProperty('--ps',ps)}}
@@ -701,6 +786,8 @@ const riseKids=(box,t,a=0,st=.12)=>{if(!box)return;[...box.children].forEach((c,
 document.querySelectorAll('.spec>div,footer>*').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%12)*.05+'s'});
 {const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(e=>calm?e.classList.add('in'):io2.observe(e))}
 const UP={
+pain(t){riseKids($('#pain .phd'),t,0);$$('#pain .pc').forEach((c,i)=>{const k=calm?1:ez(seg(t,.5+i*.18,1.3+i*.18));c.style.opacity=k;c.style.translate='0 '+lp(40,0,k)+'px';const im=$('.pt img',c);if(im)im.style.scale=lp(1.14,1,calm?1:ez(seg(t,.5+i*.18,3+i*.18)));const q=calm?1:ez(seg(t,2.3+i*.35,3.1+i*.35));const so=$('.sol',c);so.style.opacity=q;$('i',so).style.transform='scaleX('+q+')';$('p',so).style.translate=lp(-10,0,q)+'px 0'})},
+use(t){riseKids($('#use .uhd'),t,0);const f=cl((t-.8)/2.3,0,3.999),us=$$('#use .us'),ub=$$('#use .ub'),li=$$('#use .ubar li');for(let i=0;i<4;i++){const o=Math.min(i===0?1:seg(f,i-.12,i),i===3?1:1-seg(f,i+.88,i+1));us[i].style.opacity=o;const im=$('img',us[i]);im.style.scale=lp(1.1,1,ez(seg(f,i-.12,i+1)));op(ub[i],o*ez(seg(t,.3,1)),0,lp(28,0,ez(seg(f,i-.12,i+.2))));li[i].classList.toggle('on',Math.floor(f)===i);$('b',li[i]).style.transform='scaleX('+cl(f-i)+')'}$('#use .ubar').style.opacity=ez(seg(t,.3,1))},
 feat(t){riseKids($('#feat .fhd'),t,0);$$('#feat .fc').forEach((c,i)=>{const k=calm?1:ez(seg(t,.35+i*.2,1.15+i*.2));c.style.opacity=k;c.style.translate='0 '+lp(46,0,k)+'px';$('img',c).style.scale=lp(1.14,1,ez(seg(t,.35+i*.2,2.6+i*.2)))})},
 appf(t){riseKids($('#appf .afhd'),t,0);const k0=calm?1:ez(seg(t,.15,1.1)),ph=$('#appf .afph');ph.style.opacity=k0;ph.style.translate='0 '+lp(60,0,k0)+'px';$('#appf .afl').style.opacity=ez(seg(t,.4,1.1));const f=cl((t-1.2)/2.1,0,3.999);const im=$$('#appf .afsc img'),ab=$$('#appf .ab'),li=$$('#appf .afl li');for(let i=0;i<4;i++){const o=Math.min(i===0?1:seg(f,i-.15,i),i===3?1:1-seg(f,i+.85,i+1));im[i].style.opacity=o;op(ab[i],o*ez(seg(t,.5,1.2)),0,lp(26,0,ez(seg(f,i-.15,i+.15))));li[i].classList.toggle('on',Math.floor(f)===i)}},
 hero(t){const a=1-ez(seg(t,.5,2));op($('.ttl',he),a,null);$('.cue',he).style.opacity=1-seg(t,0,.7);
@@ -715,7 +802,7 @@ form(t){const k=io(seg(t,2,4.4)),[R,L]=outline(k);const all=R.concat(L);$('#rf')
  $('#form .wr img').style.opacity=ez(seg(t,4.2,5.4));if(C.form.el.classList.contains('cmp')){const[R2,L2]=outline(1);const a2=R2.concat(L2);$('#rl').setAttribute('d',pd(a2));$('#rl').style.opacity=1;$('#rl').style.strokeDashoffset=0;const[R3,L3]=outline(0);$('#rf').setAttribute('d',pd(R3.concat(L3))+'Z');$('#rf').style.opacity=.42;$('#form .far').style.opacity=.5;$('#form .far').style.transform='none'}$('#form .far').style.opacity=1-k;$('#form .far').style.transform=`translateY(${k*120}px)`;$('#form .sky').style.opacity=1-ez(seg(t,2.4,4.8));
  op($('#form .t1'),win(t,.1,.8,2.2,3),0,0);op($('#form .t2'),seg(t,4,4.9),0,lp(20,0,ez(seg(t,4,5))))},
 height(t){riseKids($('#height .t1h'),t,.05,.1);const sw=seg(t,5.9,6.4);op($('#height .t1h'),1-sw,0,0);op($('#height .th2'),seg(t,6.4,6.9),0,0);riseKids($('#height .th2'),t,6.4);const e=50*io(seg(t,1.2,2.8))+50*io(seg(t,4,5.8)),a=345*ez(seg(t,6.8,9.8));if(manual!=null&&Math.abs(scrollY-manual.y)>60)manual=null;setLift(manual&&manual.e!=null?manual.e:e,manual&&manual.a!=null?manual.a:a)},
-dock(t){riseKids($('#dock .txt'),t,.05);const f=lp(0,143,seg(t,.4,10));S.dock.draw(f);stp('#dock',f<18?0:f<42?1:f<92?2:f<118?3:4)},
+dock(t){riseKids($('#dock .txt'),t,.05);const f=lp(0,143,seg(t,.4,10));S.dock.draw(f)},
 bottle(t){$$('.bb').forEach((b,i)=>{const k=ez(seg(t,.2+i*.25,1.1+i*.25));b.style.opacity=$('.brow').classList.contains('sel')?'':k;b.style.translate='0 '+lp(40,0,k)+'px'});op($('.bhd'),ez(seg(t,0,.9))*(C.bottle.el.classList.contains('effo')?0:1),0,0)},
 flow(t){const f=lp(0,175,seg(t,.2,6.6));S.flow.draw(f);stp('#flow',f<40?0:f<60?1:f<80?2:3);op($('.f1'),1-seg(t,3.9,4.5),0,0);{const f1=$('.f1 .eb');if(f1){const k=ez(seg(t,0,.8));f1.style.opacity=k;f1.style.translate='0 '+lp(20,0,k)+'px'}}op($('.f2'),win(t,4.6,5.3,6.9,7.4),0,0);
  const g=seg(t,7.3,8);op($('#fogv'),g,null);$('#fogv .txt').style.translate='0 '+lp(24,0,ez(seg(t,7.6,8.6)))+'px';play($('#fogv video'),g>.02)},
@@ -727,7 +814,7 @@ app(t){riseKids($('#app .ap-t'),t,.05);const k=calm?1:ez(seg(t,.15,1.2)),pw=$('#
 };
 let sy=0,goal=0,setY=0,drive=false,lastW=0,settled=true,tw=null,pt=0;
 const REST=[];const rest=(id,...a)=>a.forEach(t=>REST.push(C[id].a+t));
-rest('hero',0);rest('feat',3.2);rest('appf',.8,2.2,4.3,6.4,8.5);rest('why',2.7);rest('evo',.4);rest('form',1.4,6.2);rest('height',.6,3.4,7.2,10.4);rest('app',3);rest('bottle',2.6);rest('flow',5.9,9.6);rest('parts',3.6);for(let i=0;i<10;i++)rest('parts',PS+i*PG+.45);rest('wash',4.3);rest('people',2.4,7);rest('scene',.9,3,5.1,7.2);rest('fin',4.5);
+rest('hero',0);rest('pain',4.2);for(let i=0;i<4;i++)rest('use',.8+i*2.3+1.1);rest('feat',3.2);rest('appf',.8,2.2,4.3,6.4,8.5);rest('why',2.7);rest('evo',.4);rest('form',1.4,6.2);rest('height',.6,3.4,7.2,10.4);rest('app',3);rest('bottle',2.6);rest('flow',5.9,9.6);rest('parts',3.6);for(let i=0;i<10;i++)rest('parts',PS+i*PG+.45);rest('wash',4.3);rest('people',2.4,7);rest('scene',.9,3,5.1,7.2);rest('fin',4.5);
 const endY=()=>track.offsetTop+TOT*U;
 function go(id,t,smooth=true){const y=track.offsetTop+(C[id].a+t)*U;if(!smooth||calm){drive=false;sy=goal=y;setY=y;scrollTo(0,y);return}tw={a:sy,b:y,t:performance.now(),d:cl(Math.abs(y-sy)/U*260,500,1600)};drive=true;goal=y;settled=true}
 addEventListener('wheel',e=>{if(e.ctrlKey||calm||e.target.closest&&e.target.closest('#sheet'))return;let d=e.deltaY;if(Math.abs(e.deltaX)>Math.abs(d))return;if(e.deltaMode===1)d*=33;else if(e.deltaMode===2)d*=VH;const E=endY();
@@ -749,7 +836,7 @@ function frame(now){
   if(t>-X&&t<c.n+X){o=c.a===0?1:seg(t,-X,0);}
   if(id==='fin'&&t>=c.n)o=1;
   c.el.style.visibility=o>.003?'visible':'hidden';c.el.style.opacity=o;
-  if(S[id]&&t>-14&&t<c.n+8)S[id].load();
+  if(S[id]&&t>-14&&t<c.n+8)S[id].load();if(id==='use'&&t>-3&&!c.ld){c.ld=1;$$('#use img').forEach(i=>i.loading='eager')}
   if(o>.003)try{UP[id](cl(t,0,c.n))}catch(e){console.error(id,e)}}
  $$('#hero .mv').forEach(v=>play(v,g<7.4));$$('#fin .mv').forEach(v=>play(v,g>C.fin.a-1&&g<TOT+8));if(g<C.flow.a||g>C.parts.a)play($('#fogv video'),false);if(g<C.people.a-1||g>C.people.a+C.people.n+.6){play($('#vb'),false);play($('#vw'),false)}if(g<C.scene.a-1||g>C.fin.a+.6)scs.forEach(q=>play($('video',q),false));sound(g);if(apT&&(g<C.app.a-1.5||g>C.app.a+C.app.n+1.5))apStop();
  setVeil(0,now/1000);
