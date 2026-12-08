@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>岫本 XIUBEN</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@300;400;500;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#060606;--ink:#F6EEE0;--dim:#A8A093;--gold:#D6B88A;--sage:#A9BC9C;--mist:#DAD9D4;--soot:#24221E;
 --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
@@ -492,6 +492,111 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
  #pain .sol p{height:auto;font-size:12.5px}#pain .sol span{display:none}
 }
 @media (max-width:760px) and (max-height:640px){#pain .pn{display:none}#pain .sol p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pain .ov{width:80%}}
+/* ===== 12/8 精簡版：五分鐘介紹＋新版 APP 風格 ===== */
+#feat,#why,#evo,#form,#wash,#appf,#use,#scene,#apff{display:none!important}
+:root{--olive:#6F8455;--olive-d:#3B4D33;--glass:rgba(255,255,255,.06);--glass-b:rgba(255,255,255,.14);--apple:-apple-system,BlinkMacSystemFont,"SF Pro Display","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+/* 標題改無襯線粗體，像新 APP */
+h2{font-family:var(--apple);font-weight:600;letter-spacing:-.005em;line-height:1.22}
+h3{font-family:var(--apple)}
+.p{color:#C9C3B6;line-height:1.85}
+.eb{color:#B9C9A6;letter-spacing:.32em}
+.eb::before{background:linear-gradient(90deg,transparent,currentColor)}
+/* 橄欖綠漂浮光暈 */
+.ch::before{content:"";position:absolute;inset:-25%;pointer-events:none;background:radial-gradient(32% 28% at 18% 62%,rgba(111,132,85,.20),transparent 70%),radial-gradient(28% 24% at 84% 28%,rgba(214,184,138,.08),transparent 70%);animation:xbDrift 26s ease-in-out infinite alternate}
+#hero::before,#fin::before,#people::before{display:none}
+@keyframes xbDrift{0%{transform:translate3d(-3%,2%,0) scale(1)}50%{transform:translate3d(3%,-2%,0) scale(1.08)}100%{transform:translate3d(-1%,-3%,0) scale(1.03)}}
+/* 顆粒 */
+body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 毛玻璃按鈕 */
+.more,#snd,.dots,.fctl button{background:var(--glass)!important;border:1px solid var(--glass-b)!important;-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.35)}
+.more{border-radius:999px;font-family:var(--apple);letter-spacing:.04em}
+.more::after{color:#B9C9A6}
+.more:hover{background:rgba(255,255,255,.12)!important}
+#snd{border-radius:999px;font-family:var(--apple)}
+.dots{border-radius:999px;padding:2px 8px}
+.dots button{font-family:var(--apple);text-shadow:none}
+.dots button[aria-pressed=true]{color:#fff;border-color:transparent;background:rgba(111,132,85,.55);border-radius:999px}
+/* 缺點卡片 */
+.pc{border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.sol i{background:linear-gradient(90deg,#8FA676,#D6B88A)!important}
+/* 拆解清單：一次全部顯示 */
+.plist{padding:18px 20px;border-radius:24px;background:var(--glass);border:1px solid var(--glass-b);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}
+.plist button{opacity:1}
+.plist b{font-family:var(--apple);font-weight:500}
+.plist .n{color:#B9C9A6}
+.plist li+li{border-top:1px solid rgba(255,255,255,.06)}
+/* APP 段 */
+.apbg{background:radial-gradient(40% 60% at 50% 55%,rgba(79,102,68,.35),#060606 72%)!important}
+#app.run .apbg{background:radial-gradient(44% 64% at 60% 55%,rgba(111,132,85,.5),#060606 74%)!important}
+.apl{margin-top:1.3em;display:grid;gap:12px}
+.apl li{display:grid;grid-template-columns:3.2em 1fr;align-items:baseline;gap:4px;padding:12px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-b);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.apl b{font-family:var(--apple);font-weight:600;color:#B9C9A6;font-size:15px;letter-spacing:.08em}
+.apl span{font-size:14.5px;color:#DAD3C6;line-height:1.6}
+.phone{border-radius:48px;background:linear-gradient(145deg,#2a2b27,#0e0e0d);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.spec>div{border-color:rgba(255,255,255,.08)!important}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+ .plist{left:12px;right:12px;bottom:4svh;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+ .plist li,.plist li:not(.cur){display:block}
+ .plist li+li{border-top:0}
+ .plist em{display:none}
+ .plist b{font-size:15px;line-height:30px}.plist .n{line-height:30px;font-size:12px}
+ .apl{display:none}
+}
+#colb{background:rgba(18,18,16,.55)!important}
+@media (max-width:760px),(max-aspect-ratio:4/5){.plist .pd{display:none}.plist button{grid-template-columns:2em 1fr}}
+
+/* 12/8 缺點卡：圖在上、字在下，不再疊在一起 */
+#pain .pc{display:flex;flex-direction:column;background:#131210;border:1px solid rgba(255,255,255,.07)}
+#pain .pt{position:relative;inset:auto;flex:1 1 auto;min-height:0;overflow:hidden}
+#pain .pt::after{background:linear-gradient(180deg,transparent 78%,#131210 100%)}
+#pain .ov{position:relative;left:auto;bottom:auto;top:auto;transform:none;width:auto;flex:none;padding:14px var(--pad) var(--pad);background:#131210}
+#pain .pn{display:inline;height:auto;font-size:15px;line-height:1;margin-right:.5em;font-style:normal;font-family:var(--apple);color:#B9C9A6}
+#pain .pc h3{display:inline;height:auto;margin:0;font-family:var(--apple);font-weight:600;font-size:clamp(15px,1.15vw,19px);white-space:normal;letter-spacing:.02em}
+#pain .pd{height:auto;margin-top:8px;font-size:clamp(12px,.85vw,13.5px);line-height:1.6;color:#A9A397;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#pain .sol{margin-top:10px}
+#pain .sol i{margin-bottom:8px}
+#pain .sol p{height:auto;font-size:clamp(12.5px,.9vw,14.5px);line-height:1.6;white-space:normal}
+#pain .pgrid:hover .pc,#pain .pgrid .pc:hover{flex-grow:1}
+#pain .pc:hover .pt img{transform:scale(1.04)}
+#pain .pd{display:none}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+ #pain .pc{flex-direction:row}
+ #pain .pt{flex:0 0 40%}
+ #pain .pt::after{background:linear-gradient(90deg,transparent 80%,#131210 100%)}
+ #pain .ov{flex:1 1 auto;width:auto;align-self:center;padding:8px 12px}
+ #pain .pn{display:inline;font-size:13px}
+ #pain .pc h3{font-size:15px}
+ #pain .pd{display:none}
+ #pain .sol{margin-top:4px}#pain .sol i{display:none}
+ #pain .sol p{font-size:12.5px;white-space:normal;overflow:visible}
+}
+
+/* 12/8 v2 缺點卡：照片獨立圓角，字在照片下方、直接放在背景上 */
+#pain .pgrid{gap:clamp(14px,1.6vw,28px)}
+#pain .pc{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
+#pain .pt{border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08)}
+#pain .pt::after{display:none}
+#pain .pt img{filter:none}
+#pain .pt figcaption{font-size:10px;opacity:.5}
+#pain .ov{background:none!important;padding:clamp(14px,1.6svh,22px) 4px 0}
+#pain .pn{display:block;font-family:var(--apple);font-size:12px;letter-spacing:.2em;color:#8E9C80;margin:0 0 6px}
+#pain .pc h3{display:block;font-family:var(--apple);font-weight:600;font-size:clamp(16px,1.3vw,21px);line-height:1.3;letter-spacing:0;color:#F4EFE6;text-wrap:balance}
+#pain .sol{margin-top:8px}
+#pain .sol i{display:none}
+#pain .sol p{font-size:clamp(12.5px,.92vw,14.5px);line-height:1.6;color:#A8A59C;letter-spacing:.01em;text-wrap:pretty}
+#pain .sol span{display:inline!important;height:auto;line-height:inherit;font-size:inherit;letter-spacing:0;color:#B9C9A6;font-weight:500;margin-right:.5em}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+ #pain .pgrid{gap:12px}
+ #pain .pc{flex-direction:row;align-items:center;gap:14px}
+ #pain .pt{flex:0 0 36%;height:100%;border-radius:14px}
+ #pain .ov{padding:0;align-self:center}
+ #pain .pn{font-size:11px;margin-bottom:2px}
+ #pain .pc h3{font-size:15px}
+ #pain .sol{margin-top:4px}
+ #pain .sol p{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){.ch::before{animation:none}}
+
 </style>
 
 <div id="track"><div id="stage">
@@ -509,10 +614,10 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
 <section class="ch" id="pain" aria-label="現有產品的缺點">
  <div class="phd"><p class="eb">現有產品的缺點</p><h2>霧化這件事，一直不夠貼心</h2></div>
  <div class="pgrid">
-  <div class="pc"><figure class="pt"><img src="img/pm1.webp" alt="孩子戴著面罩，使用接著長軟管的卡通造型霧化機" loading="lazy"><figcaption>圖片來源：網路分享文</figcaption></figure><div class="ov"><span class="pn">01</span><h3>要戴面罩，外型不好看</h3><p class="pd"><b>現有產品</b>面罩勒在臉上、接著長軟管，機身像醫療器材。</p><div class="sol"><i></i><p><span>岫本　特色 02</span>不用面罩，導流罩隔空吸霧；外型像一件擺飾。</p></div></div></div>
-  <div class="pc"><figure class="pt"><img src="img/pm2.webp" alt="霧化器的面罩、軟管、藥杯與各種接頭" loading="lazy"><figcaption>圖片來源：網路分享文</figcaption></figure><div class="ov"><span class="pn">02</span><h3>零件多</h3><p class="pd"><b>現有產品</b>面罩、軟管、藥杯、接頭分開放，每次都要組裝、清洗。</p><div class="sol"><i></i><p><span>岫本　特色 03</span>一瓶一次倒插旋入，碰到藥的整組拔出來洗。</p></div></div></div>
-  <div class="pc"><figure class="pt"><img src="img/pm3.webp" alt="孩子用接著軟管的機器沖洗鼻子，前面放著接水的盆子" loading="lazy"><figcaption>圖片來源：網路分享文</figcaption></figure><div class="ov"><span class="pn">03</span><h3>用途有限且單一</h3><p class="pd"><b>現有產品</b>把生理食鹽水或醫師開的藥水打成霧，或沖洗鼻腔，一台只做這件事。</p><div class="sol"><i></i><p><span>岫本　四款藥瓶</span>四款草本配方藥瓶；換一瓶，就換一種功效。</p></div></div></div>
-  <div class="pc"><figure class="pt"><img src="img/pn4.webp" alt="大人彎腰駝背，湊近桌上矮矮的霧化機" loading="lazy"></figure><div class="ov"><span class="pn">04</span><h3>高度不適合每個人</h3><p class="pd"><b>現有產品</b>高度固定，孩子、大人、長輩共用，總有人得彎腰駝背。</p><div class="sol"><i></i><p><span>岫本　特色 01</span>三段伸縮 250／300／350 mm，全家都剛好。</p></div></div></div>
+  <div class="pc"><figure class="pt"><img src="img/pm1.webp" alt="孩子戴著面罩，使用接著長軟管的卡通造型霧化機" loading="lazy"><figcaption>圖片來源：網路分享文</figcaption></figure><div class="ov"><span class="pn">01</span><h3>要戴面罩，外型不好看</h3><p class="pd"><b>現有產品</b>面罩勒在臉上、接著長軟管，機身像醫療器材。</p><div class="sol"><i></i><p><span>岫本</span>不用面罩，導流罩隔空吸霧；外型像一件擺飾。</p></div></div></div>
+  <div class="pc"><figure class="pt"><img src="img/pm2.webp" alt="霧化器的面罩、軟管、藥杯與各種接頭" loading="lazy"><figcaption>圖片來源：網路分享文</figcaption></figure><div class="ov"><span class="pn">02</span><h3>零件多</h3><p class="pd"><b>現有產品</b>面罩、軟管、藥杯、接頭分開放，每次都要組裝、清洗。</p><div class="sol"><i></i><p><span>岫本</span>一瓶一次倒插旋入，碰到藥的整組拔出來洗。</p></div></div></div>
+  <div class="pc"><figure class="pt"><img src="img/pm3.webp" alt="孩子用接著軟管的機器沖洗鼻子，前面放著接水的盆子" loading="lazy"><figcaption>圖片來源：網路分享文</figcaption></figure><div class="ov"><span class="pn">03</span><h3>用途有限且單一</h3><p class="pd"><b>現有產品</b>把生理食鹽水或醫師開的藥水打成霧，或沖洗鼻腔，一台只做這件事。</p><div class="sol"><i></i><p><span>岫本</span>四款草本配方藥瓶；換一瓶，就換一種功效。</p></div></div></div>
+  <div class="pc"><figure class="pt"><img src="img/pn4.webp" alt="大人彎腰駝背，湊近桌上矮矮的霧化機" loading="lazy"></figure><div class="ov"><span class="pn">04</span><h3>高度不適合每個人</h3><p class="pd"><b>現有產品</b>高度固定，孩子、大人、長輩共用，總有人得彎腰駝背。</p><div class="sol"><i></i><p><span>岫本</span>三段伸縮 250／300／350 mm，全家都剛好。</p></div></div></div>
  </div>
 </section>
 
@@ -597,7 +702,7 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
 
 <section class="ch" id="parts" aria-label="十個零件">
  <canvas class="seq" role="img" aria-label="岫本拆開成十個部分"></canvas>
- <div class="txt pt"><p class="eb">機構</p><h2>拆開來，<br>每一件都有用意</h2><p class="p">十個零件，由上而下各司其職。點右側的金色圓點，看每一件的細節。</p></div>
+ <div class="txt pt"><p class="eb">機構</p><h2>拆開來，<br>件件有用意</h2><p class="p">十個零件，由上而下各司其職。點右側清單，看每一件在做什麼。</p></div>
  <ol class="plist"></ol>
 </section>
 
@@ -621,7 +726,7 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
 
  <section class="ch" id="app" aria-label="手機操作">
  <div class="apbg"></div>
- <div class="txt ap-t"><p class="eb">親手試試</p><h2>手機一按，<br>霧就出來</h2><p class="p">選誰要用，孩子、大人、長輩各記一個高度；掃瓶蓋上的 QR code，確認三件事就開始。十分鐘裡有小岫陪著呼吸，用滿十分鐘才算一次。紀錄、成就、補貨，也都在這裡。</p><p class="note" style="margin-top:1em">這是真的 APP，直接在手機畫面上點點看。按下開始，旁邊的岫本就會出霧。</p></div>
+ <div class="txt ap-t"><p class="eb">APP</p><h2>手機一按，<br>霧就出來</h2><ol class="apl"><li><b>掃瓶</b><span>掃藥瓶上的 QR code，APP 就知道今天用哪一瓶。</span></li><li><b>確認</b><span>高度、罩口對好，開始十分鐘。</span></li><li><b>陪伴</b><span>小岫陪著一起呼吸，用滿十分鐘得 10 雲點。</span></li><li><b>補貨</b><span>雲點換獎章；藥瓶快用完，直接在 APP 裡買。</span></li></ol><p class="note" style="margin-top:1.2em">這是真的 APP，直接在畫面上點點看。按下開始，旁邊的岫本就會出霧。</p></div>
  <div class="pw"><div class="phone"><div class="scr">
   <div class="sbar"><span>21:00</span><span class="bt_"><i></i></span></div>
   <div class="vw on" data-v="home">
@@ -661,9 +766,9 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
   <iframe class="appf" src="https://yuchenlin1026.github.io/xiuben-app/Home.html" title="岫本 APP" allow="camera; autoplay" loading="lazy"></iframe><button class="appgo" type="button">點一下，開始操作 APP</button>
  </div></div></div>
  <button class="ff" id="apff">示範：快轉到結束</button>
- <button class="more ux" data-k="ux">介面怎麼想的</button>
+ 
  <div class="ap-u"><img class="off" src="img/green_off.webp" alt="岫本綠色款，未開機"><img class="on" src="img/green.webp" alt=""><video class="amv" src="v/mist.mp4" muted playsinline loop preload="none" aria-hidden="true"></video></div>
- <p class="note ap-n">示意畫面</p>
+ 
 </section>
 
  <section class="ch" id="use" aria-label="使用流程">
@@ -710,10 +815,10 @@ h2{font-weight:400;letter-spacing:.06em;line-height:1.36}
   <div><dt>藥瓶</dt><dd>6 mL，倒插旋入，四款</dd></div>
   <div><dt>霧化片</dt><dd>Ø16 mm 網片</dd></div>
   <div><dt>風扇</dt><dd>25 × 25 × 10 mm</dd></div>
-  <div><dt>主控</dt><dd>ESP32-S3</dd></div>
+  <div><dt>主控</dt><dd>ESP32-S3，Wi-Fi 連手機 APP</dd></div>
   <div><dt>電池</dt><dd>800 mAh × 2，約 1.5 小時（估算）</dd></div>
   <div><dt>充電</dt><dd>Type-C</dd></div>
-  <div><dt>燈</dt><dd>六顆指示燈，發光 LOGO</dd></div>
+  <div><dt>操作</dt><dd>發光 LOGO 觸控：輕按開始／暫停，按住 2 秒結束</dd></div>
   <div><dt>導流罩</dt><dd>霧面軟料，可拔下、可轉向</dd></div>
   <div><dt>顏色</dt><dd>鼠尾草綠配香檳金；墨黑配緞面銀</dd></div>
  </dl>
@@ -738,7 +843,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=
 const win=(t,a,b,c,d)=>Math.min(seg(t,a,b),1-seg(t,c,d));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 每段長度：滾輪幾格
-const PLAN=[['hero',7,'首頁'],['pain',7,'現有缺點'],['feat',6,'特色'],['why',5,'理念'],['evo',12,'歷程'],['form',8,'造型'],['height',11,'高度與導流罩'],['people',9,'一家人'],['dock',11,'一瓶一次'],['bottle',5,'四款藥瓶'],['flow',11,'腳環進氣'],['parts',20,'拆解'],['wash',6,'拆洗'],['appf',10,'APP 功能'],['app',7,'親手試試'],['use',10,'使用流程'],['scene',9,'家裡'],['fin',6,'兩款']];
+const PLAN=[['hero',7,'首頁'],['pain',7,'現有缺點'],['height',11,'三段高度'],['people',9,'孩子與大人'],['dock',11,'一瓶一次'],['bottle',5,'四款藥瓶'],['flow',11,'出霧'],['parts',7,'拆解'],['app',7,'APP'],['fin',6,'兩款']];
 let acc=0;const C={};PLAN.forEach(([id,n])=>{C[id]={id,a:acc,n,el:$('#'+id)};acc+=n});
 const TOT=acc,track=$('#track'),stage=$('#stage');let lw=-1,U=100,VW=0,VH=0,port=false;
 function size(){VW=stage.clientWidth;VH=stage.clientHeight;port=VW<=760||VW/VH<.8;if(VW!==lw){lw=VW;U=port?cl(VH*.15,100,140):100};track.style.height=(TOT*U+VH)+'px';Object.values(S).forEach(s=>s.size());const pw_=$('.pw');if(pw_){const ps=port?Math.min(VW*.6/300,VH*.68/620):Math.min(VH*.8/620,VW*.24/300);pw_.style.setProperty('--ps',ps)}}
@@ -771,10 +876,10 @@ function outline(k){const L=[],R=[];for(let i=0;i<N;i++){const yb=388+(i/(N-1))*
  return [R.slice().reverse(),L]}
 const pd=a=>a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
 // ---- 零件
-const PT=[['導流罩','柔軟醫療級霧面罩體，360° 隨心轉向，霧氣直達口鼻。'],['藥瓶','一次一瓶剛剛好，輕鬆方便快速。'],['瓶座','內螺紋＋O 形環，藥瓶倒插旋入即密封。'],['霧化片','專利超音波細化片，霧氣輕柔好吸收。'],['集液杯','藥液先落在這裡，棉芯再穩穩吸上去。'],['伸縮管','250／300／350 mm 三段調高，男女老少都適用。'],['電池','兩顆 800 mAh 鋰電池，USB-C 充電。'],['主控板','藍牙連接 APP，控制霧化、風量與計時。'],['鼓風扇','25 mm 靜音小風扇向上送風，推霧繞過藥瓶送出。'],['腳環進氣','從腳環缺口吸氣，穩穩送進風道。']];
+const PT=[['導流罩','柔軟醫療級霧面罩體，360° 隨心轉向，霧氣直達口鼻。'],['藥瓶','一次一瓶剛剛好，輕鬆方便快速。'],['瓶座','內螺紋＋O 形環，藥瓶倒插旋入即密封。'],['霧化片','專利超音波細化片，霧氣輕柔好吸收。'],['集液杯','藥液先落在這裡，棉芯再穩穩吸上去。'],['伸縮管','250／300／350 mm 三段調高，男女老少都適用。'],['電池','兩顆 800 mAh 鋰電池，USB-C 充電。'],['主控板','ESP32 用 Wi-Fi 連手機 APP，控制霧化、風量與計時。'],['鼓風扇','25 mm 靜音小風扇向上送風，推霧繞過藥瓶送出。'],['腳環進氣','從腳環缺口吸氣，穩穩送進風道。']];
 const pl=$('.plist');PT.forEach((p,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.innerHTML='<span class="n"></span><b></b><i class="pd" aria-hidden="true"></i><em></em>';b.setAttribute('aria-expanded','false');b.children[0].textContent=String(i+1).padStart(2,'0');b.children[1].textContent=p[0];b.children[3].textContent=p[1];b.onclick=()=>{const o=!li.classList.contains('open');[...pl.children].forEach(x=>{x.classList.remove('open');const q=x.querySelector('button');q&&q.setAttribute('aria-expanded','false')});li.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));hitS('tick',.25)};li.append(b);pl.append(li)});
-const PS=5.2,PG=1.36,KF=[[0,249],[.5,249],[3,204],[4.3,178]];for(let i=0;i<10;i++){const c=15*(9-i)+4,t=PS+i*PG;KF.push([t,c+3],[t+PG*.62,c-3])}
-function pf(t){for(let i=1;i<KF.length;i++)if(t<KF[i][0]){const[a,x]=KF[i-1],[b,y]=KF[i];return lp(x,y,ez(seg(t,a,b)))}return 1}
+const PS=5.2,PG=1.36,KF=[[0,249],[.5,249],[3.2,204]];
+function pf(t){for(let i=1;i<KF.length;i++)if(t<KF[i][0]){const[a,x]=KF[i-1],[b,y]=KF[i];return lp(x,y,ez(seg(t,a,b)))}return KF[KF.length-1][1]}
 // ---- 各段
 const he=C.hero.el,hg=$('.unit.g',he),hk=$('.unit.k',he),mg=$('.mv.g',he),mk=$('.mv.k',he);
 const wq=$$('#why .q'),wa=$$('#why .a'),say=$('.say'),pale=$('.pale');
@@ -806,7 +911,7 @@ dock(t){riseKids($('#dock .txt'),t,.05);const f=lp(0,143,seg(t,.4,10));S.dock.dr
 bottle(t){$$('.bb').forEach((b,i)=>{const k=ez(seg(t,.2+i*.25,1.1+i*.25));b.style.opacity=$('.brow').classList.contains('sel')?'':k;b.style.translate='0 '+lp(40,0,k)+'px'});op($('.bhd'),ez(seg(t,0,.9))*(C.bottle.el.classList.contains('effo')?0:1),0,0)},
 flow(t){const f=lp(0,175,seg(t,.2,6.6));S.flow.draw(f);stp('#flow',f<40?0:f<60?1:f<80?2:3);op($('.f1'),1-seg(t,3.9,4.5),0,0);{const f1=$('.f1 .eb');if(f1){const k=ez(seg(t,0,.8));f1.style.opacity=k;f1.style.translate='0 '+lp(20,0,k)+'px'}}op($('.f2'),win(t,4.6,5.3,6.9,7.4),0,0);
  const g=seg(t,7.3,8);op($('#fogv'),g,null);$('#fogv .txt').style.translate='0 '+lp(24,0,ez(seg(t,7.6,8.6)))+'px';play($('#fogv video'),g>.02)},
-parts(t){S.parts.draw(249-pf(t));op($('.pt'),1-seg(t,4.2,5),0,0);riseKids($('.pt'),t,.1);op(pl,seg(t,4.2,5),null);const k=cl(Math.floor((t-PS+.35)/PG),0,9);$$('li',pl).forEach((l,i)=>{l.classList.toggle('cur',i===k);l.firstChild.classList.toggle('on',i===k)})},
+parts(t){S.parts.draw(249-pf(t));op($('#parts .pt'),1-seg(t,4.2,5),0,0);riseKids($('#parts .pt'),t,.1);op(pl,seg(t,4.2,5),null);$$('li',pl).forEach((l,i)=>{const k=calm?1:ez(seg(t,4.3+i*.06,4.9+i*.06));l.style.opacity=k;l.style.translate=lp(18,0,k)+'px 0'})},
 wash(t){riseKids($('#wash .txt'),t,.05);const f=lp(0,23,seg(t,.5,4.2));S.wash.draw(f);stp('#wash',f<9?0:f<21?1:2);veilV=Math.max(veilV,ez(seg(t,4.6,5.9)))},
 people(t){$$('#ppb button').forEach((b,i)=>b.setAttribute('aria-pressed',(t>4.5)===(i===1)));veilV=Math.max(veilV,1-ez(seg(t,0,1.1)),.55*Math.max(0,1-Math.abs(t-4.5)/.9));const a=$('#vb'),b=$('#vw'),k=ez(seg(t,4.1,5));b.style.opacity=k;play(a,k<.99);play(b,k>.01);a.style.transform=`scale(${lp(1,1.05,seg(t,0,5))})`;b.style.transform=`scale(${lp(1,1.05,seg(t,4,9))})`;op($('.p1'),win(t,.9,1.6,3.6,4.2),0,0);op($('.p2'),seg(t,5,5.8),0,0)},
 scene(t){const k=cl(t/2.1,0,3.999);scs.forEach((s,i)=>{const d=k-i;s.style.opacity=i===0?1:ez(seg(d,-.22,.08));$('video',s).style.scale=lp(1.08,1,ez(seg(d,-.22,1.2)));const vis=d>-.25&&d<1.1;s.style.visibility=d>-.25?'visible':'hidden';play($('video',s),vis)});const j=Math.floor(k+.1);{const h=$('#sct');if(h.textContent!==SCT[j]){h.textContent=SCT[j];if(!calm&&h.animate)h.animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:850,easing:'cubic-bezier(.2,.8,.2,1)'})}}riseKids($('#scene .txt'),t,0);scb.forEach((b,i)=>b.setAttribute('aria-pressed',i===j))},
@@ -814,7 +919,7 @@ app(t){riseKids($('#app .ap-t'),t,.05);const k=calm?1:ez(seg(t,.15,1.2)),pw=$('#
 };
 let sy=0,goal=0,setY=0,drive=false,lastW=0,settled=true,tw=null,pt=0;
 const REST=[];const rest=(id,...a)=>a.forEach(t=>REST.push(C[id].a+t));
-rest('hero',0);rest('pain',4.2);for(let i=0;i<4;i++)rest('use',.8+i*2.3+1.1);rest('feat',3.2);rest('appf',.8,2.2,4.3,6.4,8.5);rest('why',2.7);rest('evo',.4);rest('form',1.4,6.2);rest('height',.6,3.4,7.2,10.4);rest('app',3);rest('bottle',2.6);rest('flow',5.9,9.6);rest('parts',3.6);for(let i=0;i<10;i++)rest('parts',PS+i*PG+.45);rest('wash',4.3);rest('people',2.4,7);rest('scene',.9,3,5.1,7.2);rest('fin',4.5);
+rest('hero',0);rest('pain',4.2);rest('height',.6,3.4,7.2,10.4);rest('people',2.4,7);rest('bottle',2.6);rest('flow',5.9,9.6);rest('parts',5.4);rest('app',3);rest('fin',4.5);
 const endY=()=>track.offsetTop+TOT*U;
 function go(id,t,smooth=true){const y=track.offsetTop+(C[id].a+t)*U;if(!smooth||calm){drive=false;sy=goal=y;setY=y;scrollTo(0,y);return}tw={a:sy,b:y,t:performance.now(),d:cl(Math.abs(y-sy)/U*260,500,1600)};drive=true;goal=y;settled=true}
 addEventListener('wheel',e=>{if(e.ctrlKey||calm||e.target.closest&&e.target.closest('#sheet'))return;let d=e.deltaY;if(Math.abs(e.deltaX)>Math.abs(d))return;if(e.deltaMode===1)d*=33;else if(e.deltaMode===2)d*=VH;const E=endY();
@@ -838,7 +943,7 @@ function frame(now){
   c.el.style.visibility=o>.003?'visible':'hidden';c.el.style.opacity=o;
   if(S[id]&&t>-14&&t<c.n+8)S[id].load();if(id==='use'&&t>-3&&!c.ld){c.ld=1;$$('#use img').forEach(i=>i.loading='eager')}
   if(o>.003)try{UP[id](cl(t,0,c.n))}catch(e){console.error(id,e)}}
- $$('#hero .mv').forEach(v=>play(v,g<7.4));$$('#fin .mv').forEach(v=>play(v,g>C.fin.a-1&&g<TOT+8));if(g<C.flow.a||g>C.parts.a)play($('#fogv video'),false);if(g<C.people.a-1||g>C.people.a+C.people.n+.6){play($('#vb'),false);play($('#vw'),false)}if(g<C.scene.a-1||g>C.fin.a+.6)scs.forEach(q=>play($('video',q),false));sound(g);if(apT&&(g<C.app.a-1.5||g>C.app.a+C.app.n+1.5))apStop();
+ $$('#hero .mv').forEach(v=>play(v,g<7.4));$$('#fin .mv').forEach(v=>play(v,g>C.fin.a-1&&g<TOT+8));if(g<C.flow.a||g>C.parts.a)play($('#fogv video'),false);if(g<C.people.a-1||g>C.people.a+C.people.n+.6){play($('#vb'),false);play($('#vw'),false)}scs.forEach(q=>play($('video',q),false));sound(g);if(apT&&(g<C.app.a-1.5||g>C.app.a+C.app.n+1.5))apStop();
  setVeil(0,now/1000);
  navs.forEach((n,i)=>n.classList.toggle('on',g>=PLAN0[i]&&(i===PLAN.length-1||g<PLAN0[i+1])));bar.style.transform=`scaleY(${cl(g/TOT)})`;
  requestAnimationFrame(frame)}
@@ -850,10 +955,10 @@ function hitS(n,v=.5){if(!on||!BUF[n])return;const a=AC.createBufferSource(),q=A
 snd.onclick=()=>{on=!on;if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();G.m=AC.createGain();G.m.gain.value=0;const c=AC.createDynamicsCompressor();G.m.connect(c).connect(AC.destination);const e=document.createElement('script');e.src='q/audio.js';document.head.append(e)}AC.resume();G.m.gain.setTargetAtTime(on?.9:0,AC.currentTime,.25);snd.setAttribute('aria-pressed',on);snd.lastElementChild.textContent=on?'關閉聲音':'開啟聲音'};
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():on&&AC.resume()});
 const CUE=[];const cue=(id,t,n,v)=>CUE.push([C[id].a+t,n,v]);
-cue('hero',.9,'air',.35);cue('hero',3,'air',.6);cue('why',.6,'n0',.28);
-for(let i=0;i<7;i++)cue('evo',1.6+i*1.35,'cut',.16);cue('form',.4,'air',.3);cue('form',2.1,'swish',.5);cue('form',4.4,'n2',.35);cue('height',1.25,'swish',.5);cue('height',2.75,'thud',.6);cue('height',4.05,'swish',.5);cue('height',5.75,'thud',.6);
+cue('hero',.9,'air',.35);cue('hero',3,'air',.6);
+cue('height',1.25,'swish',.5);cue('height',2.75,'thud',.6);cue('height',4.05,'swish',.5);cue('height',5.75,'thud',.6);
 cue('dock',1.05,'jar',.45);cue('dock',2.8,'air',.35);cue('dock',5.1,'screw',.5);cue('dock',6.5,'mag',.35);cue('dock',8.1,'rub',.7);[8.6,8.9,9.2,9.5].forEach((t,i)=>cue('dock',t,'n'+i,.32));cue('flow',.2,'air',.3);cue('flow',7.4,'air',.5);
-cue('parts',.6,'cut',.35);cue('parts',1.4,'mag',.25);cue('parts',2.2,'mag',.25);for(let i=0;i<10;i++)cue('parts',PS+i*PG-.1,i===7?'chip':'tick',i===7?.45:.3);cue('wash',.8,'rub',.6);cue('wash',2,'air',.3);cue('wash',3.8,'mag',.3);cue('people',.5,'n1',.28);cue('people',4.2,'air',.4);for(let i=1;i<4;i++)cue('scene',i*2.1-.2,'n'+i,.26);cue('fin',.4,'air',.4);cue('fin',2.5,'hit',.35);cue('fin',2.6,'n3',.3);
+cue('parts',.6,'cut',.35);cue('parts',1.4,'mag',.25);cue('parts',2.2,'mag',.25);cue('parts',4.4,'chip',.35);cue('people',.5,'n1',.28);cue('people',4.2,'air',.4);cue('fin',.4,'air',.4);cue('fin',2.5,'hit',.35);cue('fin',2.6,'n3',.3);
 function sound(g){if(pg!=null&&on&&Math.abs(g-pg)<1.2&&g!==pg)for(const[c,n,v]of CUE)if((pg<c&&g>=c)||(pg>c&&g<=c))hitS(n,g>pg?v:v*.6);pg=g;
  if(!AC||!G.bed)return;const t=AC.currentTime,h=C.height.a,e=C.people.a,f=C.flow;G.bed.gain.setTargetAtTime(.62,t,.8);G.beat&&G.beat.gain.setTargetAtTime(g>h-.5&&g<e?(g>C.bottle.a&&g<C.flow.a?.22:.42):g>C.fin.a-.5&&g<TOT+3?.3:0,t,1.1);G.wind&&G.wind.gain.setTargetAtTime(g>f.a&&g<f.a+f.n?.34:g<6?.07:g>C.people.a&&g<C.fin.a?.06:0,t,.7)}
 // ---- 點開
@@ -912,14 +1017,14 @@ addEventListener('message',e=>{const d=e.data;if(!d||!d.xiuben)return;
 
 // ---- 操作
 const nav=$('#nav'),bar=$('#bar'),PLAN0=PLAN.map(p=>C[p[0]].a);
-const navs=PLAN.map(([id,n,nm])=>{const a=document.createElement('a');a.href='#'+id;const s=document.createElement('span');s.textContent=nm;a.append(s);a.setAttribute('aria-label',nm);a.onclick=e=>{e.preventDefault();go(id,id==='hero'?0:id==='why'?2.7:.6,false)};nav.append(a);return a});
+const navs=PLAN.map(([id,n,nm])=>{const a=document.createElement('a');a.href='#'+id;const s=document.createElement('span');s.textContent=nm;a.append(s);a.setAttribute('aria-label',nm);a.onclick=e=>{e.preventDefault();go(id,id==='hero'?0:id==='parts'?5.4:.6,false)};nav.append(a);return a});
 const rot=$('#rot'),DG=d=>d===0?'朝前':d===180?'朝後':(d<180?'往右 ':'往左 ')+(d<180?d:360-d)+'°';lift.oninput=()=>{manual={...(manual||{a:HA}),e:+lift.value,y:scrollY}};rot.oninput=()=>{manual={...(manual||{e:+lift.value}),a:+rot.value,y:scrollY}};
 {const cv=$('#height canvas');let px=null,a0=0;cv.style.touchAction='pan-y';cv.style.cursor='grab';cv.addEventListener('pointerdown',e=>{px=e.clientX;a0=HA;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(px==null)return;const a=((a0+(e.clientX-px)*.9)%360+360)%360;manual={...(manual||{e:+lift.value}),a,y:scrollY}});const up=()=>{px=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
 stopB.forEach(b=>b.onclick=()=>{const from=+lift.value,to=+b.dataset.v,t0=performance.now();(function st(n){const k=calm?1:cl((n-t0)/600);manual={...(manual||{a:HA}),e:Math.round(lp(from,to,io(k))/10)*10,y:scrollY};if(k<1)requestAnimationFrame(st)})(t0)});
 scb.forEach((b,i)=>b.onclick=()=>go('scene',i*2.1+.8));
 function swipe(el,fn){let x=0,y=0;el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.6)fn(dx<0?1:-1)},{passive:true})}
 const cur=a=>Math.max(0,a.findIndex(b=>b.getAttribute('aria-pressed')==='true'));
-swipe(C.scene.el,d=>go('scene',cl(cur(scb)+d,0,3)*2.1+.8));
+
 const CT={g:'霧面鼠尾草綠，配香檳金',k:'霧面墨黑，配緞面銀','':'兩款，一樣的機構'};
 $$('#colb button').forEach(b=>b.onclick=()=>{const c=b.dataset.c;$$('#colb button').forEach(q=>q.setAttribute('aria-pressed',q===b));$('#colt').textContent=CT[c];['g','k'].forEach(q=>$$('#fin .'+q).forEach(e=>{const off=c&&c!==q;e.style.opacity=off?(e.tagName==='VIDEO'?0:.16):1;e.style.filter=off?'blur(3px)':''}))});
 $('#colb button[data-c=""]').setAttribute('aria-pressed','true');
