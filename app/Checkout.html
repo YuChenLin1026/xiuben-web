@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F4F1EB">
+<title>岫本・結帳</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1F1D1A;-webkit-tap-highlight-color:transparent}#screen{position:fixed;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}</style>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#4F6644}a:hover{color:#3B4D33}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r1{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+/* 步驟進度條（和註冊頁同一套） */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px}
+.track{position:absolute;left:12.5%;right:12.5%;top:17px;height:4px;border-radius:2px;background:#E4DDD1;overflow:hidden}
+.track i{display:block;height:100%;background:#4F6644;transform-origin:0 50%;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:14px;color:#8A8478;transition:color .3s}
+.dot{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;box-sizing:border-box;background:#ECE6DB;border:2px solid #ECE6DB;color:#8A8478;font-size:15px;font-weight:700;transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s,border-color .3s,box-shadow .35s,color .3s}
+.st.on{color:#1F1D1A;font-weight:600}
+.st.on .dot{background:#fff;border-color:#4F6644;color:#3B4D33;transform:scale(1.12);box-shadow:0 0 0 6px rgba(79,102,68,.16),0 4px 10px -2px rgba(47,60,42,.25)}
+.st.done{color:#3B4D33}.st.done .dot{background:#4F6644;border-color:#4F6644;color:#fff}
+.tick{animation:tick .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes tick{from{transform:scale(0)}to{transform:scale(1)}}
+.fld{display:block;margin-top:12px}
+.fld span{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.fld input,.fld select{width:100%;box-sizing:border-box;min-height:52px;padding:0 14px;border-radius:14px;border:2px solid #E4DDD1;background:#fff;font:inherit;font-size:17px;color:#1F1D1A;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fld select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236E685E' stroke-width='2.4' stroke-linecap='round'><path d='m6 9 6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 14px center}
+.fld input:focus,.fld select:focus{border-color:#4F6644;box-shadow:0 0 0 4px rgba(79,102,68,.14)}
+.fld.bad input,.fld.bad select{border-color:#B4553F}
+.fld em{display:block;margin-top:5px;font-style:normal;font-size:14px;color:#B4553F}
+.opt{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:13px 14px;border-radius:16px;border:2px solid transparent;background:#fff;font:inherit;color:#1F1D1A;text-align:left;cursor:pointer;transition:border-color .25s,background .25s,transform .15s}
+.opt[aria-checked="true"]{border-color:#4F6644;background:#F6F9F2}
+.opt:active{transform:scale(.98)}
+.rd{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #BDB5A8;box-sizing:border-box}
+.rd i{width:12px;height:12px;border-radius:50%;background:#4F6644;transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.opt[aria-checked="true"] .rd{border-color:#4F6644}.opt[aria-checked="true"] .rd i{transform:scale(1)}
+.btn{min-height:56px;border-radius:28px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;transition:transform .15s,background .25s,opacity .25s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;cursor:default}
+.spin{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ok{animation:okp .55s cubic-bezier(.34,1.56,.64,1) both}@keyframes okp{from{transform:scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.track i,.dot,.tick,.r1,.ok{transition:none;animation:none}}
+</style>
+
+<link rel="stylesheet" href="xb.css?v=20261212c"><script src="xb-motion.js?v=20261212c"></script><script src="xb-store.js?v=20261212c"></script>
+<script src="sound.js"></script>
+<script src="dc.js?v=20261212c"></script>
+</head><body>
+<template id="tpl">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F4F1EB; color: #1F1D1A; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif; padding: 62px 20px 0">
+<sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}"><a href="Cart.html" style="display: inline-flex; align-items: center; gap: 2px; min-height: 44px; font-size: 17px; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>購物車</a></sc-if>
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}"><div style="min-height: 44px"></div></sc-if>
+
+<div class="steps r1" role="list" aria-label="結帳進度，第 {{ num }} 步，共 4 步">
+<div class="track" aria-hidden="true"><i style="transform: scaleX({{ fill }})"></i></div>
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="4">
+<div class="st {{ d.cls }}" role="listitem" aria-current="{{ d.cur }}"><span class="dot"><sc-if value="{{ d.isDone }}" hint-placeholder-val="{{ false }}"><svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{ d.notDone }}" hint-placeholder-val="{{ true }}">{{ d.n }}</sc-if></span>{{ d.label }}</div>
+</sc-for>
+</div>
+
+<div id="pane" style="position: absolute; left: 20px; right: 20px; top: 212px; bottom: 116px; overflow-y: auto">
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 26px">寄到哪裡？</h1>
+<label class="fld {{ e.nameCls }}"><span>收件人</span><input type="text" autocomplete="name" value="{{ f.name }}" onInput="{{ setName }}" placeholder="真實姓名"><sc-if value="{{ e.name }}" hint-placeholder-val="{{ false }}"><em>{{ e.name }}</em></sc-if></label>
+<label class="fld {{ e.phoneCls }}"><span>手機</span><input type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" value="{{ f.phone }}" onInput="{{ setPhone }}" placeholder="09xx xxx xxx"><sc-if value="{{ e.phone }}" hint-placeholder-val="{{ false }}"><em>{{ e.phone }}</em></sc-if></label>
+<div style="margin-top: 14px; font-size: 15px; font-weight: 600">怎麼收貨</div>
+<div role="radiogroup" aria-label="怎麼收貨">
+<sc-for list="{{ ships }}" as="o" hint-placeholder-count="2">
+<button class="opt" role="radio" onClick="{{ o.pick }}" aria-checked="{{ o.on }}"><span class="rd"><i></i></span><span style="flex: 1"><b style="display: block; font-size: 16px; font-weight: 600">{{ o.t }}</b><span style="font-size: 14px; color: #6E685E">{{ o.s }}</span></span><b style="font-size: 15px">{{ o.p }}</b></button>
+</sc-for>
+</div>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<label class="fld {{ e.cityCls }}"><span>縣市</span><select onChange="{{ setCity }}"><sc-for list="{{ cities }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}" selected="{{ c.sel }}">{{ c.v }}</option></sc-for></select><sc-if value="{{ e.city }}" hint-placeholder-val="{{ false }}"><em>{{ e.city }}</em></sc-if></label>
+<label class="fld {{ e.addrCls }}"><span>地址</span><input type="text" autocomplete="street-address" value="{{ f.addr }}" onInput="{{ setAddr }}" placeholder="區、路、號、樓"><sc-if value="{{ e.addr }}" hint-placeholder-val="{{ false }}"><em>{{ e.addr }}</em></sc-if></label>
+</sc-if>
+<sc-if value="{{ isStore }}" hint-placeholder-val="{{ false }}">
+<label class="fld {{ e.storeCls }}"><span>取貨門市（示範）</span><select onChange="{{ setStore }}"><sc-for list="{{ stores }}" as="c" hint-placeholder-count="3"><option value="{{ c.v }}" selected="{{ c.sel }}">{{ c.v }}</option></sc-for></select><sc-if value="{{ e.store }}" hint-placeholder-val="{{ false }}"><em>{{ e.store }}</em></sc-if></label>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 26px">怎麼付款？</h1>
+<div role="radiogroup" aria-label="付款方式">
+<sc-for list="{{ pays }}" as="o" hint-placeholder-count="3">
+<button class="opt" role="radio" onClick="{{ o.pick }}" aria-checked="{{ o.on }}" disabled="{{ o.off }}" style="{{ o.dim }}"><span class="rd"><i></i></span><span style="flex: 1"><b style="display: block; font-size: 16px; font-weight: 600">{{ o.t }}</b><span style="font-size: 14px; color: #6E685E">{{ o.s }}</span></span></button>
+</sc-for>
+</div>
+<div style="margin-top: 14px; padding: 4px 14px; border-radius: 16px; background: #fff; font-size: 15px">
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EFE9DF"><span style="color: #6E685E">寄到</span><span style="text-align: right; max-width: 220px">{{ toLine }}</span></div>
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+<div style="display: flex; justify-content: space-between; padding: 8px 0"><span>{{ l.name }}・{{ l.sub }} ×{{ l.q }}</span><span>{{ l.amt }}</span></div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #EFE9DF; color: #6E685E"><span>折扣／運費</span><span>{{ discShip }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #EFE9DF; font-size: 18px"><b>合計</b><b>{{ total }}</b></div>
+</div>
+<p style="margin: 10px 2px 0; font-size: 13px; color: #6E685E">這是原型，不會真的扣款。</p>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 6px">
+<div class="ok" style="display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #4F6644"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="xb-check"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1 style="margin: 14px 0 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 28px">訂單成立</h1>
+<p style="margin: 6px 0 0; font-size: 15px; color: #6E685E">訂單編號 <b style="color: #1F1D1A">{{ orderNo }}</b></p>
+</div>
+<div style="margin-top: 16px; padding: 4px 14px; border-radius: 16px; background: #fff; font-size: 15px">
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EFE9DF"><span style="color: #6E685E">付款</span><span>{{ payName }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EFE9DF"><span style="color: #6E685E">寄到</span><span style="text-align: right; max-width: 220px">{{ toLine }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EFE9DF"><span style="color: #6E685E">預計到貨</span><span>{{ eta }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 18px"><b>合計</b><b>{{ paidTotal }}</b></div>
+</div>
+<p style="margin: 12px 2px 0; font-size: 14px; line-height: 1.6; color: #6E685E">到貨後，掃瓶蓋上的圖案就能開始用。</p>
+</sc-if>
+</div>
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 20px; right: 20px; bottom: 40px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px">
+<a class="btn" href="Cart.html" style="display: grid; place-items: center; border: 1.5px solid #CFC7BA; color: #1F1D1A; text-decoration: none">上一步</a>
+<button class="btn" id="next" onClick="{{ next }}" style="border: 0; background: #4F6644; color: #fff">下一步</button>
+</div>
+</sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 20px; right: 20px; bottom: 40px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px">
+<button class="btn" onClick="{{ prev }}" disabled="{{ paying }}" style="border: 1.5px solid #CFC7BA; background: transparent; color: #1F1D1A">上一步</button>
+<button class="btn" onClick="{{ pay }}" disabled="{{ paying }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: #1F1D1A; color: #fff">
+<sc-if value="{{ paying }}" hint-placeholder-val="{{ false }}"><svg class="spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg></sc-if>{{ payLabel }}</button>
+</div>
+</sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 20px; right: 20px; bottom: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<a class="btn" href="{{ orderHref }}" style="display: grid; place-items: center; border: 1.5px solid #CFC7BA; color: #1F1D1A; text-decoration: none">查看訂單</a>
+<a class="btn" href="Home.html" style="display: grid; place-items: center; background: #4F6644; color: #fff; text-decoration: none">回到今天</a>
+</div>
+</sc-if>
+<div style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #1F1D1A"></div>
+</div>
+</template>
+<div id="screen"></div>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p);
+    const a = (window.XBS && XBS.get().addr) || {};
+    this.state = { i: 1, tried: false, paying: false, order: null, pay: 0,
+      f: { name: a.name || '', phone: a.phone || '', city: a.city || '', addr: a.addr || '', ship: a.ship || 'home', store: a.store || '' } };
+    // 購物車是空的又不是剛結完帳：回購物車
+    if (window.XBS && !XBS.get().cart.length && !p.demo) setTimeout(() => location.replace('Cart.html'), 0);
+  }
+  errs() {
+    const f = this.state.f, home = f.ship === 'home';
+    return { name: f.name.trim() ? '' : '請填收件人', phone: /^09\d{8}$/.test(f.phone) ? '' : '手機號碼是 09 開頭的 10 位數字',
+      city: home && !f.city ? '請選縣市' : '', addr: home && f.addr.trim().length < 5 ? '請填完整地址' : '', store: !home && !f.store ? '請選取貨門市' : '' };
+  }
+  go(i) {
+    this.setState({ i, tried: false });
+    const p = document.getElementById('pane'); if (p) p.scrollTop = 0;
+    if (p && !matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => p.animate([{ opacity: 0, transform: 'translateX(28px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }));
+  }
+  renderVals() {
+    const s = this.state, S = window.XBS, fmt = S.fmt, f = s.f, home = f.ship === 'home';
+    const st = S.get(), T = s.order ? s.order.totals : S.totals(st, f.ship);
+    const E0 = s.tried ? this.errs() : {}, E = {}; ['name', 'phone', 'city', 'addr', 'store'].forEach(k => { E[k] = E0[k] || ''; E[k + 'Cls'] = E0[k] ? 'bad' : ''; });
+    const set = k => e => { let v = e.target.value; if (k === 'phone') v = v.replace(/\D/g, ''); if (v === '請選擇') v = ''; this.setState({ f: Object.assign({}, this.state.f, { [k]: v }) }); };
+    const P = [['信用卡', '原型：選了就當作付款成功'], ['LINE Pay', '會跳到 LINE 確認（原型不會跳）'], ['貨到付款', '只有宅配可以選']];
+    const L = ['購物車', '收件', '付款', '完成'];
+    const toLine = home ? (f.city + ' ' + f.addr).trim() || '—' : (f.store || '—') + '（超商取貨）';
+    return {
+      num: s.i + 1, fill: (s.i / 3).toFixed(3),
+      dots: L.map((l, k) => ({ label: l, n: k + 1, isDone: k < s.i || s.i === 3, notDone: !(k < s.i || s.i === 3), cls: (k < s.i || s.i === 3) ? 'done' : k === s.i ? 'on' : '', cur: k === s.i ? 'step' : 'false' })),
+      s1: s.i === 1, s2: s.i === 2, s3: s.i === 3, isDone: s.i === 3, notDone: s.i !== 3,
+      f, e: E, setName: set('name'), setPhone: set('phone'), setCity: set('city'), setAddr: set('addr'), setStore: set('store'),
+      ships: [['home', '宅配到府', '2–3 天到貨', T.sub - T.disc >= 1000 ? '免運' : 'NT$80'], ['store', '超商取貨', '3–4 天到門市', T.sub - T.disc >= 1000 ? '免運' : 'NT$60']].map(o => ({ t: o[1], s: o[2], p: o[3], on: f.ship === o[0] ? 'true' : 'false',
+        pick: () => this.setState({ f: Object.assign({}, this.state.f, { ship: o[0] }), pay: o[0] === 'store' && this.state.pay === 2 ? 0 : this.state.pay }) })),
+      isHome: home, isStore: !home,
+      cities: ['', '臺北市', '新北市', '桃園市', '臺中市', '臺南市', '高雄市', '基隆市', '新竹市', '新竹縣', '苗栗縣', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣', '臺東縣', '澎湖縣', '金門縣', '連江縣'].map(v => ({ v: v || '請選擇', sel: v === f.city || (!v && !f.city) })),
+      stores: ['', '7-ELEVEN 龜山長庚門市', '全家 林口文化門市', '萊爾富 桃園復興門市'].map(v => ({ v: v || '請選擇', sel: v === f.store || (!v && !f.store) })),
+      pays: P.map((o, k) => ({ t: o[0], s: o[1], on: s.pay === k ? 'true' : 'false', off: k === 2 && !home, dim: k === 2 && !home ? 'opacity:.45' : '', pick: () => this.setState({ pay: k }) })),
+      lines: S.lines(st).map(l => ({ name: l.name, sub: l.sub, q: l.q, amt: fmt(l.price * l.q) })),
+      discShip: (T.disc ? '−' + fmt(T.disc) : 'NT$0') + '／' + (T.ship ? fmt(T.ship) : '免運'),
+      total: fmt(T.total), toLine, paying: s.paying, payLabel: s.paying ? '付款中⋯' : '確認付款・' + fmt(T.total),
+      orderNo: s.order ? s.order.no : '', orderHref: 'Orders.html?no=' + (s.order ? s.order.no : ''),
+      payName: P[s.pay][0], eta: home ? '2–3 天內' : '3–4 天到門市', paidTotal: fmt(T.total),
+      prev: () => this.go(1),
+      next: () => {
+        const e = this.errs();
+        if (Object.values(e).some(Boolean)) {
+          this.setState({ tried: true });
+          requestAnimationFrame(() => { const b = document.getElementById('next'); if (b) b.animate([{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-4px)' }, { transform: 'none' }], { duration: 380 }); const bad = document.querySelector('.fld.bad input, .fld.bad select'); if (bad) bad.focus(); });
+          return;
+        }
+        this.go(2);
+      },
+      pay: () => {
+        if (s.paying) return;
+        this.setState({ paying: true });
+        setTimeout(() => { const o = S.placeOrder(Object.assign({}, this.state.f, { pay: P[this.state.pay][0] })); this.setState({ paying: false, order: o }); this.go(3); }, 1300);
+      }
+    };
+  }
+}
+
+dcMount(Component, {});
+</script>
+</body></html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F4F1EB">
+<title>岫本・商店</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1F1D1A;-webkit-tap-highlight-color:transparent}#screen{position:fixed;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}</style>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#4F6644}a:hover{color:#3B4D33}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes ok{0%{transform:scale(.5)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.r1{animation:rise .5s both}.r2{animation:rise .5s .08s both}.r3{animation:rise .5s .16s both}.r4{animation:rise .5s .24s both}
+.fl{animation:floaty 4.5s ease-in-out infinite}
+.bd.b{animation:bump .45s ease}
+.add{transition:background .25s,transform .15s}.add:active{transform:scale(.9)}
+.ok{animation:ok .35s ease both}
+.cd{transition:transform .2s}.cd:active{transform:scale(.98)}
+</style>
+
+<link rel="stylesheet" href="xb.css?v=20261212c"><script src="xb-motion.js?v=20261212c"></script><script src="xb-store.js?v=20261212c"></script>
+<script src="sound.js"></script>
+<script src="dc.js?v=20261212c"></script>
+</head><body>
+<template id="tpl">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F4F1EB; color: #1F1D1A; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif; padding: 0">
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow-y: auto; box-sizing: border-box; padding: 62px 0 130px">
+<div class="r1" style="display: flex; align-items: center; justify-content: space-between; padding: 0 20px">
+<h1 style="margin: 0; font-size: 34px">商店</h1>
+<a href="Cart.html" aria-label="{{ cartAria }}" class="gb" style="position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #1F1D1A">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+<span class="bd {{ bCls }}" style="position: absolute; right: -2px; top: -2px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #B4553F; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center"><b class="xb-roll" style="font-weight: 700">{{ n }}</b></span>
+</a>
+</div>
+<a class="r1" href="Single.html?i=0" style="margin: 12px 20px 0; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 16px; background: rgba(243,230,210,.8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: 15px; color: #5A4220; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></svg>
+<span style="flex: 1">清嵐只剩 1 瓶了</span><b style="font-weight: 600">補貨 ›</b>
+</a>
+
+<div class="r2 rail" role="tablist" aria-label="商品分類" style="display: flex; gap: 8px; overflow-x: auto; padding: 16px 20px 2px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+<button role="tab" onClick="{{ c.pick }}" aria-selected="{{ c.on }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+
+<div class="r2" style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 20px 0"><h2 style="margin: 0; font-size: 20px">熱門</h2><span style="font-size: 14px; color: #6E685E">{{ countLabel }}</span></div>
+<div class="r2 rail" style="display: flex; gap: 12px; overflow-x: auto; padding: 58px 20px 8px; scroll-snap-type: x mandatory; scroll-padding: 0 20px">
+<sc-for list="{{ items }}" as="p" hint-placeholder-count="4">
+<div class="pc" style="flex: none; position: relative; width: 164px; height: 214px; scroll-snap-align: start; border-radius: 24px; background: {{ p.tint }}; box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 14px 28px -18px rgba(40,48,36,.45)">
+<a href="{{ p.page }}" aria-label="{{ p.name }}，看介紹" style="position: absolute; inset: 0; border-radius: 24px; color: #1F1D1A; text-decoration: none">
+<sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="" style="{{ p.imgStyle }}"></sc-if>
+<sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 50%; top: -34px; margin-left: -48px; display: grid; place-items: center; width: 96px; height: 120px; border-radius: 22px; background: #fff; box-shadow: 0 14px 22px -12px rgba(40,40,20,.35)"><svg width="54" height="70" viewBox="0 0 24 30" fill="none" stroke="#8A6A3A" stroke-width="1.4" stroke-linecap="round"><rect x="3" y="4" width="4" height="22" rx="2"/><rect x="10" y="4" width="4" height="22" rx="2"/><rect x="17" y="4" width="4" height="22" rx="2"/></svg></span></sc-if>
+<span style="position: absolute; left: 14px; right: 14px; top: 104px"><b style="display: block; font-size: 17px; font-weight: 700">{{ p.name }}</b><span style="display: block; margin-top: 2px; font-size: 13px; color: #6E685E">{{ p.sub }}</span><b style="display: block; margin-top: 8px; font-size: 16px; color: #3B4D33">{{ p.price }}</b></span>
+</a>
+<button class="add" onClick="{{ p.add }}" aria-label="{{ p.aria }}" style="position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; border: 0; cursor: pointer; color: #fff; background: {{ p.btnBg }}; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 12px -6px rgba(40,60,32,.7)"><sc-if value="{{ p.isAdded }}" hint-placeholder-val="{{ false }}"><svg class="xb-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{ p.notAdded }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></sc-if></button>
+</div>
+</sc-for>
+</div>
+
+<h2 class="r3" style="margin: 18px 20px 10px; font-size: 20px">精選</h2>
+<a class="r3 cd" href="Box.html" style="position: relative; display: flex; align-items: center; gap: 36px; margin: 0 20px; height: 156px; padding: 0 18px 0 12px; border-radius: 24px; background: linear-gradient(150deg, #EEF3E8, #DFE8D6); color: #1F1D1A; text-decoration: none; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 14px 28px -18px rgba(40,48,36,.45)">
+<span style="position: relative; flex: none; width: 128px; height: 156px"><span style="position: absolute; left: -40px; top: -8px; width: 172px; height: 172px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,.35) 70%)"></span><img src="img/box.webp" alt="四瓶綜合盒" style="position: absolute; left: 0; top: 50px; width: 128px; filter: drop-shadow(0 12px 14px rgba(40,40,20,.22))"></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12px; letter-spacing: .04em; color: #8A6A3A">四款各一瓶</span><b style="display: block; margin-top: 3px; font-size: 20px; font-weight: 700; white-space: nowrap">四瓶綜合盒</b><span style="display: block; margin-top: 4px; font-size: 12px; color: #6E685E; white-space: nowrap; letter-spacing: -.01em">清嵐・玉容・潤金・棲月</span><b style="display: block; margin-top: 12px; font-size: 17px; color: #3B4D33; white-space: nowrap">NT$880 <span style="font-size: 11px; font-weight: 400; color: #6E685E">價格暫定</span></b></span>
+<span style="position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #3E5536; color: #fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>
+<a class="r4" href="Orders.html" style="display: flex; align-items: center; justify-content: space-between; margin: 14px 20px 0; padding: 14px 16px; border-radius: 18px; background: #fff; color: #1F1D1A; text-decoration: none; font-size: 16px; font-weight: 600">我的訂單<span style="color: #8A8478">›</span></a>
+</div>
+<nav aria-label="主要分頁" class="xb-nav">
+<span class="bar" aria-hidden="true"><span class="bg"></span></span><span class="dot" aria-hidden="true"></span>
+<a href="Home.html"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9.5 20v-5h5v5"/></svg></span><span class="nl">今天</span></a>
+<a href="Records.html"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2.5"/><path d="M8 2.5v3M16 2.5v3M4 9.5h16M8 14h4M8 17.5h7"/></svg></span><span class="nl">紀錄</span></a>
+<a href="Scan.html" class="scan"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></svg></span><span class="nl">掃描</span></a>
+<a href="Achieve.html"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7.5 5-2.5 5 2.5-1.5-7.5"/></svg></span><span class="nl">成就</span></a>
+<a href="Shop.html" aria-current="page"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="nl">商店</span></a>
+</nav>
+<div style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #1F1D1A"></div>
+</div>
+</template>
+<div id="screen"></div>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { n: window.XBS ? XBS.count() : 0, added: {}, b: false, cat: 0 }; }
+  renderVals() {
+    const S = window.XBS, s = this.state, fmt = n => 'NT$' + n.toLocaleString('en-US');
+    const C = ['全部', '補充瓶', '組合', '配件', '主機'];
+    const T = ['#E4EDDC', '#F1E3DD', '#F2E6D6', '#ECE7DC'];
+    const ALL = [
+      ...S.BOTTLES.map((b, i) => ({ id: 'b' + i, cat: 1, name: b.name, sub: b.no + '・' + b.eff, price: 240, img: b.img, page: 'Single.html?i=' + i, tint: 'linear-gradient(170deg,' + T[i] + ',#fff 140%)', h: 128 })),
+      { id: 'box', cat: 2, name: '四瓶綜合盒', sub: '四款各一瓶', price: 880, img: 'img/box.webp', page: 'Box.html', tint: 'linear-gradient(170deg,#EEF3E8,#fff 140%)', h: 0, w: 150 },
+      { id: 'wick', cat: 3, name: '棉芯替換包', sub: '30 支・一個月', price: 180, img: 'img/wick.webp?2', h: 138, page: 'Product.html?p=wick', tint: 'linear-gradient(170deg,#EFE8DA,#fff 140%)' },
+      { id: 'devG', cat: 4, name: '岫本主機', sub: '綠色款・黑色款', price: 4980, img: 'img/device.webp', page: 'Product.html?p=device', tint: 'linear-gradient(170deg,#E3EAE0,#fff 140%)', h: 150 }];
+    const L = ALL.filter(x => s.cat === 0 || x.cat === s.cat);
+    return {
+      n: s.n, bCls: s.b ? 'b' : '', cartAria: '購物車，' + s.n + ' 件',
+      cats: C.map((l, k) => ({ label: l, on: s.cat === k ? 'true' : 'false', pick: () => this.setState({ cat: k }),
+        style: 'flex:none;min-height:38px;padding:0 16px;border-radius:19px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .25s,color .25s;border:' + (s.cat === k ? '0' : '1px solid rgba(60,60,52,.14)') + ';background:' + (s.cat === k ? '#3E5536' : 'rgba(255,255,255,.55)') + ';color:' + (s.cat === k ? '#fff' : '#1F1D1A') })),
+      countLabel: L.length + ' 件',
+      items: L.map(x => { const a = !!s.added[x.id]; return {
+        name: x.name, sub: x.sub, price: fmt(x.price), page: x.page, tint: x.tint, img: x.img, noImg: !x.img,
+        imgStyle: 'position:absolute;left:50%;top:-50px;transform:translateX(-50%);' + (x.w ? 'width:' + x.w + 'px;top:-10px' : 'height:' + x.h + 'px') + ';filter:drop-shadow(0 14px 16px rgba(40,40,20,.28))',
+        aria: '把' + x.name + '加入購物車', isAdded: a, notAdded: !a, btnBg: a ? '#7C9A6A' : '#3E5536',
+        add: (e) => {
+          const ad = Object.assign({}, this.state.added, { [x.id]: true }); this.setState({ added: ad, b: false });
+          const card = e && e.currentTarget && e.currentTarget.parentNode, img = card && card.querySelector('img'), cart = document.querySelector('a[href="Cart.html"]');
+          S.add(x.id);
+          const land = () => { this.setState({ n: S.count(), b: false }); setTimeout(() => this.setState({ b: true }), 10); };
+          if (window.XB_fly && img) XB_fly(img, cart, land); else land();
+          setTimeout(() => { const z = Object.assign({}, this.state.added); delete z[x.id]; this.setState({ added: z }); }, 1400);
+        } }; })
+    };
+  }
+}
+
+dcMount(Component, {});
+</script>
+</body></html>

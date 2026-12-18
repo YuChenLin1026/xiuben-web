@@ -1,0 +1,234 @@
+/* 岫本 APP：共用設計與動態層（每一頁都載入）
+   - 換頁：像 App 一樣往前推入、返回往回滑；分頁之間只淡入，底部分頁列不動
+   - 底部分頁列：浮起來的膠囊，綠色小膠囊會滑到你點的那一格
+   - 按壓回饋、焦點框、選取顏色、數字對齊
+   動得少一點：系統設定「減少動態效果」時，只留淡入淡出。 */
+
+:root{
+  --xb-ink:#1F1D1A; --xb-paper:#F4F1EB; --xb-green:#4F6644; --xb-green-d:#3B4D33; --xb-sage:#E3EBDC;
+  --xb-ease:cubic-bezier(.16,1,.3,1);          /* 快速出發、慢慢停住 */
+  --xb-ease-in:cubic-bezier(.5,0,.75,0);
+}
+
+/* ---------- 換頁（跨頁 View Transitions；不支援的瀏覽器就是一般換頁） ---------- */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.42s}
+::view-transition-old(root){animation:xb-out .26s var(--xb-ease-in) both}
+::view-transition-new(root){animation:xb-in .44s var(--xb-ease) both}
+html[data-vt="back"]::view-transition-old(root){animation:xb-out-back .26s var(--xb-ease-in) both}
+html[data-vt="back"]::view-transition-new(root){animation:xb-in-back .44s var(--xb-ease) both}
+html[data-vt="tab"]::view-transition-old(root){animation:xb-fade-out .18s linear both}
+html[data-vt="tab"]::view-transition-new(root){animation:xb-fade-in .28s var(--xb-ease) both}
+@keyframes xb-in{from{opacity:0;transform:translateX(36px)}}
+@keyframes xb-out{to{opacity:0;transform:translateX(-18px)}}
+@keyframes xb-in-back{from{opacity:0;transform:translateX(-36px)}}
+@keyframes xb-out-back{to{opacity:0;transform:translateX(18px)}}
+@keyframes xb-fade-in{from{opacity:0}}
+@keyframes xb-fade-out{to{opacity:0}}
+/* 底部分頁列、機器圖：跨頁時留在原位／直接變形過去 */
+nav[aria-label="主要分頁"]{view-transition-name:xb-tabbar}
+/* 分頁之間：新頁的分頁列直接出現（小膠囊自己從舊位置滑過來），不要兩張疊著淡入淡出 */
+::view-transition-old(xb-tabbar){display:none}
+::view-transition-new(xb-tabbar){animation:none}
+::view-transition-group(xb-device){animation-duration:.6s;animation-timing-function:var(--xb-ease)}
+[aria-label^="步驟"]{view-transition-name:xb-steps}
+::view-transition-old(xb-steps),::view-transition-new(xb-steps){animation:none;mix-blend-mode:normal}
+::view-transition-old(xb-steps){display:none}
+
+/* ---------- 瀏覽器自己的部分也照品牌色 ---------- */
+::selection{background:rgba(79,102,68,.22);color:inherit}
+input,textarea{caret-color:var(--xb-green)}
+#screen :focus{outline:none}
+#screen :focus-visible{outline:2px solid var(--xb-green);outline-offset:3px;border-radius:12px}
+#screen *::-webkit-scrollbar{width:0;height:0}
+#screen *{scrollbar-width:none}
+#screen h1,#screen h2{text-wrap:balance}
+#screen b,#screen .num{font-variant-numeric:tabular-nums}
+#screen button,#screen a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* ---------- 背景：漸層色塊＋毛玻璃（所有米白底的頁面） ----------
+   色塊畫在 #screen::before（畫面重畫也不會被清掉），頁面本身改透明，白色卡片改成毛玻璃。 */
+#screen:has(>div:first-child[style*="background: #F4F1EB"]){background:#EEE9DF}
+#screen:has(>div:first-child[style*="background: #F4F1EB"])::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(closest-side,rgba(104,138,86,.78),rgba(104,138,86,0)) no-repeat,
+    radial-gradient(closest-side,rgba(214,184,136,.85),rgba(214,184,136,0)) no-repeat,
+    radial-gradient(closest-side,rgba(142,176,170,.75),rgba(142,176,170,0)) no-repeat,
+    radial-gradient(60% 40% at 50% 45%,rgba(255,252,246,.55),rgba(255,252,246,0) 70%),
+    linear-gradient(165deg,#F3EFE6 0%,#ECE6D9 55%,#E6E3D8 100%);
+  background-size:120% 62%,110% 58%,120% 60%,100% 100%,100% 100%;
+  background-position:70% -12%,-30% 38%,110% 96%,0 0,0 0;
+  animation:xb-grain-glow 12s ease-in-out infinite alternate}
+@keyframes xb-grain-glow{
+  0%{background-position:70% -12%,-30% 38%,110% 96%,0 0,0 0}
+  33%{background-position:20% 4%,40% 70%,60% 40%,0 0,0 0}
+  66%{background-position:95% 30%,-10% 100%,0% 70%,0 0,0 0}
+  100%{background-position:40% -6%,80% 20%,-20% 110%,0 0,0 0}}
+#screen>div:first-child[style*="background: #F4F1EB"]{background:transparent !important;z-index:1}
+/* 白色卡片 → 毛玻璃 */
+#screen>div:first-child[style*="background: #F4F1EB"] :is([style*="background: #fff"],[style*="background:#fff"]):not(input):not(select){
+  background:rgba(255,255,255,.5) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.45),0 10px 28px -16px rgba(47,60,42,.35)}
+/* 毛玻璃裡面再一層白：只要淡淡一層，不要再模糊一次 */
+#screen>div:first-child[style*="background: #F4F1EB"] :is([style*="background: #fff"],[style*="background:#fff"]) :is([style*="background: #fff"],[style*="background:#fff"]){
+  background:rgba(255,255,255,.35) !important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+/* 輸入框也跟著透一點 */
+#screen>div:first-child[style*="background: #F4F1EB"] :is(input,select){background-color:rgba(255,255,255,.62) !important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/* ---------- 按壓回饋：按下去縮一點點，放開彈回 ---------- */
+#screen button:not(:disabled),#screen a[href]{transition:transform .2s var(--xb-ease),background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+#screen button:not(:disabled):active,#screen a[href]:active{transform:scale(.965);transition-duration:.08s}
+
+/* ---------- 底部分頁列（照 Menu Animation 影片）----------
+   做法：一條圓角列＋上緣一個「碗形」凹槽（兩側肩膀圓滑往下彎），凹槽裡坐著一顆圓鈕放目前這格的圖示。
+   動畫：點別格 → 凹槽和圓鈕一起橫向滑過去、圖示浮進圓鈕；只動 transform（顯示晶片直接處理，最順）。
+   凹槽：.bg 是兩倍寬的玻璃層，正中間用遮罩挖出碗形；外框 .bar 固定、圓角裁切，.bg 在裡面左右平移。 */
+nav.xb-nav{position:absolute !important;left:12px;right:12px;bottom:22px;height:66px;display:grid;grid-template-columns:repeat(5,1fr);
+  padding:0;border:0;isolation:isolate;--k:0;--slot:calc((var(--xb-w,390px) - 24px) / 5)}
+nav.xb-nav:has(>a:nth-of-type(2)[aria-current="page"]){--k:1}
+nav.xb-nav:has(>a:nth-of-type(3)[aria-current="page"]){--k:2}
+nav.xb-nav:has(>a:nth-of-type(4)[aria-current="page"]){--k:3}
+nav.xb-nav:has(>a:nth-of-type(5)[aria-current="page"]){--k:4}
+nav.xb-nav>.bar{position:absolute;inset:0;z-index:0;border-radius:33px;overflow:hidden;box-shadow:0 12px 24px -12px rgba(20,28,16,.35)}
+nav.xb-nav>.bar>.bg{position:absolute;left:0;top:0;width:1000px;height:66px;
+  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(246,248,242,.5));
+  -webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221000%22%20height%3D%2266%22%20viewBox%3D%220%200%201000%2066%22%3E%3Cpath%20d%3D%22M0%200H444C464%200%20462%2035%20500%2035C538%2035%20536%200%20556%200H1000V66H0Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") no-repeat 0 0/1000px 66px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221000%22%20height%3D%2266%22%20viewBox%3D%220%200%201000%2066%22%3E%3Cpath%20d%3D%22M0%200H444C464%200%20462%2035%20500%2035C538%2035%20536%200%20556%200H1000V66H0Z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") no-repeat 0 0/1000px 66px;
+  transform:translateX(calc((var(--k) + .5) * var(--slot) - 500px));transition:transform .42s cubic-bezier(.3,1.1,.4,1);will-change:transform}
+nav.xb-nav>.dot{position:absolute;z-index:1;left:0;top:-26px;width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(160deg,#6F8A60,#465D3C);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 18px -6px rgba(30,50,24,.55);
+  transform:translateX(calc((var(--k) + .5) * var(--slot) - 29px));transition:transform .42s cubic-bezier(.3,1.1,.4,1);will-change:transform}
+nav.xb-nav>a{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:rgba(47,60,42,.6);text-decoration:none;font-size:12px;font-weight:600}
+nav.xb-nav .ni{display:grid;place-items:center;transition:transform .42s cubic-bezier(.3,1.1,.4,1),color .25s}
+nav.xb-nav .nl{transition:opacity .2s,transform .3s var(--xb-ease)}
+/* 目前這格（或剛點下去要去的那格）：圖示浮進圓鈕、字隱藏 */
+nav.xb-nav>a[aria-current="page"],nav.xb-nav>a.xb-go{color:#fff}
+nav.xb-nav>a[aria-current="page"] .ni,nav.xb-nav>a.xb-go .ni{transform:translateY(-20.3px)}
+nav.xb-nav>a[aria-current="page"] .nl,nav.xb-nav>a.xb-go .nl{opacity:0;transform:translateY(6px)}
+/* 要離開的那格：圖示落回列上、字回來 */
+nav.xb-nav:has(a.xb-go)>a[aria-current="page"]:not(.xb-go){color:rgba(47,60,42,.6)}
+nav.xb-nav:has(a.xb-go)>a[aria-current="page"]:not(.xb-go) .ni{transform:none}
+nav.xb-nav:has(a.xb-go)>a[aria-current="page"]:not(.xb-go) .nl{opacity:1;transform:none}
+/* 中間的「掃描」：沒選到時也比較醒目 */
+nav.xb-nav>a.scan{color:#3B4D33}
+
+/* ---------- 步驟進度條：剛走到的那一段從左邊長出來 ---------- */
+.xb-grow{transform-origin:0 50%;animation:xb-grow .7s .12s var(--xb-ease) both}
+@keyframes xb-grow{from{transform:scaleX(0)}}
+
+/* ---------- 數字換的時候往上／往下滾 ---------- */
+.xb-roll{display:inline-block}
+
+/* ---------- 按住才會結束（出霧頁） ---------- */
+.xb-hold{position:relative;overflow:hidden;isolation:isolate;touch-action:none}
+.xb-hold::before{content:"";position:absolute;inset:0;z-index:-1;background:#D3DFC9;transform-origin:0 50%;transform:scaleX(0);transition:transform .35s var(--xb-ease)}
+.xb-hold:active::before,.xb-hold.holding::before{transform:scaleX(1);transition:transform 1.2s linear}
+.xb-tip{position:fixed;z-index:999;transform:translateX(-50%);white-space:nowrap;
+  padding:8px 12px;border-radius:12px;background:#1F1D1A;color:#fff;font-size:13px;pointer-events:none;
+  animation:xb-tip 1.8s var(--xb-ease) both}
+@keyframes xb-tip{0%{opacity:0;transform:translate(-50%,6px) scale(.96)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
+@keyframes xb-shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.xb-shake{animation:xb-shake .38s var(--xb-ease)}
+
+/* ---------- 打勾：線條一筆畫出來 ---------- */
+.xb-check path{stroke-dasharray:20;stroke-dashoffset:20;animation:xb-draw .38s .06s var(--xb-ease) forwards}
+@keyframes xb-draw{to{stroke-dashoffset:0}}
+
+/* ---------- 加入購物車：飛過去的小圖 ---------- */
+.xb-fly{position:fixed;z-index:999;pointer-events:none;object-fit:contain;will-change:transform,opacity}
+
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root),
+  html[data-vt] ::view-transition-old(root),html[data-vt] ::view-transition-new(root){animation:xb-fade-in .2s linear both}
+  ::view-transition-old(root),html[data-vt]::view-transition-old(root){animation-name:xb-fade-out}
+  ::view-transition-group(*){animation-duration:.01s !important}
+  .xb-grow,.xb-shake,#screen::before{animation:none !important;transition:none !important}
+  #screen button:not(:disabled):active,#screen a[href]:active{transform:none}
+}
+
+/* 機器圖：配對頁找到的那台，直接「飛」進首頁的機器卡片 */
+img.dev{view-transition-name:xb-device}
+
+/* ======================================================================
+   Apple 質感層：系統字、Large Title、玻璃材質、細分隔線、細字大數字
+   ====================================================================== */
+:root{--xb-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang TC","Helvetica Neue","Noto Sans TC",sans-serif}
+#screen,#screen *{font-family:var(--xb-font) !important;-webkit-font-smoothing:antialiased}
+/* 標題：粗體、字距收一點；不要裝飾性的大字距 */
+#screen h1{font-weight:700 !important;letter-spacing:-.012em !important;line-height:1.18}
+#screen h2{font-weight:600 !important;letter-spacing:-.005em !important}
+#screen [style*="letter-spacing: 0.16em"],#screen [style*="letter-spacing: 0.2em"],#screen [style*="letter-spacing: 0.24em"]{letter-spacing:.04em !important}
+/* 大數字（計時器）：細字、等寬 */
+#screen [style*="font-size: 64px"]{font-weight:200 !important;letter-spacing:-.03em !important;font-variant-numeric:tabular-nums}
+#screen .num{font-weight:600 !important;letter-spacing:-.02em}
+/* 玻璃：亮的上緣＋柔和多層陰影（像光打在玻璃上） */
+#screen>div:first-child[style*="background: #F4F1EB"] :is([style*="background: #fff"],[style*="background:#fff"]):not(input):not(select){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(255,255,255,.6),0 1px 2px rgba(40,48,36,.06),0 12px 32px -14px rgba(40,48,36,.28) !important}
+/* 列表分隔線：0.5px 髮絲線 */
+#screen [style*="border-bottom: 1px solid #EFE9DF"]{border-bottom:.5px solid rgba(60,60,52,.16) !important}
+#screen [style*="border-top: 1px solid #EFE9DF"]{border-top:.5px solid rgba(60,60,52,.16) !important}
+/* 主要按鈕：膠囊、細微光澤 */
+#screen :is(a,button)[style*="background: #4F6644"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 20px -10px rgba(47,70,40,.55)}
+/* 減少透明度：玻璃變實心；提高對比：加清楚的框 */
+@media (prefers-reduced-transparency:reduce){
+  #screen>div:first-child[style*="background: #F4F1EB"] :is([style*="background: #fff"],[style*="background:#fff"]){background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+  nav[aria-label="主要分頁"]{background:#FBF9F5 !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  #screen>div:first-child[style*="background: #F4F1EB"] :is([style*="background: #fff"],[style*="background:#fff"]){background:#fff !important;box-shadow:0 0 0 1px #8A8478 !important}
+}
+
+/* ======================================================================
+   玻璃元件（共用）
+   .gb  淺色玻璃圓鈕／方鈕：用在亮的背景上（商品頁返回、收藏、購物車）
+   .gd  深色厚玻璃卡：用在模糊照片上（出霧中、獎章、註冊）——厚、亮邊、內光
+   .xb-photo  頁面背景照片：放大、再模糊、壓暗
+   ====================================================================== */
+.gb{background:rgba(255,255,255,.55) !important;-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.5),0 6px 16px -8px rgba(30,40,24,.35)}
+.gd{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06)) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -20px 40px -30px rgba(255,255,255,.18),0 18px 40px -18px rgba(0,0,0,.55) !important;
+  border:0 !important}
+.gd .ring{display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);color:#fff}
+.xb-photo{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(18px) saturate(1.1);transform:scale(1.08)}
+@media (prefers-reduced-transparency:reduce){.gd{background:rgba(30,36,28,.92) !important;-webkit-backdrop-filter:none;backdrop-filter:none}.gb{background:#fff !important}}
+
+/* ======================================================================
+   顆粒漸層：三團柔和光暈慢慢交錯飄移（上面）＋整個畫面一層很細的底片顆粒
+   顆粒在最上層但很淡（overlay），標題、按鈕都清楚；不擋點擊。
+   ====================================================================== */
+#screen::after{content:"";position:absolute;inset:-60px;z-index:50;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.78%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%20%200%200%200%200%20.5%20%200%200%200%200%20.5%20%200%200%200%201.4%20-.2%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20filter%3D%22url%28%23n%29%22%2F%3E%3C%2Fsvg%3E");background-size:180px 180px;mix-blend-mode:overlay;opacity:.32;
+  animation:xb-grain .9s steps(6) infinite}
+@keyframes xb-grain{
+  0%{transform:translate(0,0)}17%{transform:translate(-22px,14px)}33%{transform:translate(18px,-26px)}
+  50%{transform:translate(-30px,-8px)}67%{transform:translate(12px,28px)}83%{transform:translate(28px,-12px)}100%{transform:translate(0,0)}}
+/* 首頁的深綠主視覺：也有三團光暈交錯飄移 */
+.hero{isolation:isolate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(closest-side,rgba(190,214,168,.55),rgba(190,214,168,0)) no-repeat,
+    radial-gradient(closest-side,rgba(226,206,160,.38),rgba(226,206,160,0)) no-repeat,
+    radial-gradient(closest-side,rgba(120,160,150,.45),rgba(120,160,150,0)) no-repeat;
+  background-size:110% 90%,90% 80%,100% 90%;
+  background-position:90% -20%,-20% 90%,40% 120%;mix-blend-mode:soft-light;
+  animation:xb-hero-glow 12s ease-in-out infinite alternate}
+@keyframes xb-hero-glow{
+  0%{background-position:90% -20%,-20% 90%,40% 120%}
+  50%{background-position:30% 10%,60% 40%,100% 80%}
+  100%{background-position:70% 30%,0% 0%,-10% 110%}}
+@media (prefers-reduced-motion:reduce){#screen::after,.hero::after,#screen::before{animation:none !important}}
+
+/* 開關的圓鈕保持實心白，不套毛玻璃 */
+#screen>div:first-child[style] .sw>i[style]{background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:0 2px 4px rgba(0,0,0,.2) !important}
+
+/* 手機上填滿螢幕：寬高由 dc.js 的 fit() 算好 */
+html.xb-phone #screen>div:first-child{width:var(--xb-w) !important;height:var(--xb-h) !important}
+html.xb-phone #screen [style*="width: 134px; height: 5px"]{display:none}
+
+/* 換行時不要讓最後一行只剩一兩個字 */
+#screen *{text-wrap-style:pretty}

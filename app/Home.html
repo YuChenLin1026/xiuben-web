@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F4F1EB">
+<title>岫本・今天</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1F1D1A;-webkit-tap-highlight-color:transparent}#screen{position:fixed;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}</style>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#4F6644}a:hover{color:#3B4D33}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fill{from{width:0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes breathe{0%,100%{box-shadow:0 10px 24px rgba(79,102,68,.28),0 0 0 0 rgba(79,102,68,.18)}50%{box-shadow:0 10px 24px rgba(79,102,68,.28),0 0 0 10px rgba(79,102,68,0)}}
+@keyframes dot{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes swf{from{opacity:0}}
+@keyframes swp{from{opacity:0;transform:translateY(-8px) scale(.94)}}
+.swp{transform-origin:100% 0;animation:swp .32s cubic-bezier(.16,1,.3,1) both}
+.r1{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}.r2{animation:rise .55s .08s cubic-bezier(.2,.8,.2,1) both}.r3{animation:rise .55s .16s cubic-bezier(.2,.8,.2,1) both}.r4{animation:rise .55s .24s cubic-bezier(.2,.8,.2,1) both}
+.fill{animation:fill 1.2s .4s cubic-bezier(.2,.8,.2,1) both}
+.dev{animation:floaty 4s ease-in-out infinite}
+.cta{animation:breathe 2.6s ease-in-out infinite;transition:transform .15s}.cta:active{transform:scale(.97)}
+.dd{animation:dot .4s cubic-bezier(.2,.8,.2,1.4) both}
+.mb{transition:transform .15s,border-color .2s,background .2s}.mb:active{transform:scale(.96)}
+</style>
+
+<link rel="stylesheet" href="xb.css?v=20261212c"><script src="xb-motion.js?v=20261212c"></script><script src="xb-store.js?v=20261212c"></script>
+<script src="sound.js"></script>
+<script src="dc.js?v=20261212c"></script>
+</head><body>
+<template id="tpl">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F4F1EB; color: #1F1D1A; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif">
+
+<!-- ===== 上半：橄欖綠主視覺 ===== -->
+<div class="hero" style="position: absolute; left: 0; right: 0; top: 0; height: 372px; overflow: hidden; color: #F4F5EE; background: radial-gradient(120% 90% at 100% 0%, #6E8462 0%, rgba(110,132,98,0) 55%), linear-gradient(165deg, #56694B 0%, #3E4F36 55%, #2E3B28 100%)">
+<div class="xb-photo" aria-hidden="true" style="background-image: url(img/bg_room.webp); opacity: .28; mix-blend-mode: luminosity"></div>
+<svg class="leaf l1" viewBox="0 0 100 64" aria-hidden="true" style="position: absolute; left: -70px; top: 150px; width: 330px; fill: rgba(255,255,255,.06)"><path d="M100.0 0.7L96.2 4.0L91.6 7.2L87.2 9.4L80.1 11.7L75.8 12.5L69.5 13.2L53.3 13.0L49.0 13.3L42.4 14.4L38.1 15.7L33.1 17.8L28.8 20.1L25.3 22.5L18.0 28.8L12.5 35.5L8.9 41.0L7.9 43.2L12.3 39.4L18.8 35.0L26.1 31.5L32.8 29.3L37.8 28.2L44.1 27.4L60.6 27.3L65.5 26.8L70.7 25.7L77.5 23.3L82.3 20.9L85.9 18.5L91.6 13.5L96.5 7.2ZM90.8 23.3L83.4 29.3L78.0 32.6L72.8 35.0L65.2 37.4L57.3 38.6L36.5 39.0L30.7 39.8L22.8 42.1L17.9 44.5L16.6 45.5L15.8 45.6L8.9 51.1L4.4 56.0L4.1 56.8L1.9 59.7L0.0 63.3L3.3 60.5L6.8 58.1L11.4 55.7L17.7 53.5L22.9 52.4L30.2 51.9L34.6 51.9L41.1 52.4L51.1 52.3L58.1 51.0L65.2 48.5L73.1 44.2L79.1 39.4L82.6 36.0L82.6 35.6L87.0 30.3L89.2 26.6Z"/></svg>
+<div class="glow" aria-hidden="true" style="position: absolute; right: -44px; top: 92px; width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(circle, rgba(236,244,214,.55) 0%, rgba(236,244,214,.12) 42%, rgba(236,244,214,0) 70%)"></div>
+<button id="devbtn" aria-label="{{ devName }}，長按查看型號" style="position: absolute; right: 32px; top: 128px; width: 84px; height: 156px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none"><img class="dev" src="{{ devImg }}" alt="" draggable="false" style="display: block; height: 138px; margin: 10px auto 0; pointer-events: none; filter: drop-shadow(0 18px 22px rgba(10,16,8,.45))"></button>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 56px; display: flex; align-items: center; gap: 8px">
+<a href="index.html" class="chip" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 20px; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #F4F5EE; text-decoration: none; font-size: 15px; font-weight: 500">
+<span style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #B8E07A; box-shadow: 0 0 0 4px rgba(184,224,122,.18)"></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ devName }}・已連線・電量 82%</span></a>
+<button onClick="{{ openSw }}" aria-label="{{ swAria }}" class="ic" style="flex: none; position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); background: {{ p.bg }}; color: {{ p.fg }}; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.25)">{{ p.ini }}<span style="position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: #3B4D33; box-shadow: 0 2px 6px rgba(0,0,0,.25)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span></button>
+<span id="xbMachine"></span>
+</div>
+
+<div class="r1" style="position: absolute; left: 20px; top: 118px; width: 220px">
+<p style="margin: 0; font-size: 15px; color: rgba(244,245,238,.72)">{{ date }}</p>
+<h1 style="margin: 4px 0 0; font-size: 31px; color: #fff">{{ hello }}</h1>
+<p style="margin: 18px 0 0; font-size: 15px; color: rgba(244,245,238,.72)">{{ p.who }}的雲點</p>
+<a href="Rewards.html" style="display: flex; align-items: center; gap: 10px; margin-top: 2px; color: #fff; text-decoration: none">
+<b class="num xb-roll" style="font-size: 46px; font-weight: 600; line-height: 1.05">{{ p.pts }}</b>
+<img src="img/coin.webp" alt="" style="width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3))">
+</a>
+</div>
+
+<div class="r2" style="position: absolute; left: 14px; right: 14px; top: 290px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
+<a href="Rewards.html" class="qk gd" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; border-radius: 16px; color: rgba(244,245,238,.88); text-decoration: none; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.2C7 7 9.5 7 12 7zm0 0c1.5-3 5-3.5 5-1.2C17 7 14.5 7 12 7z"/></svg>兌換好禮</a>
+<a href="Achieve.html" class="qk gd" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; border-radius: 16px; color: rgba(244,245,238,.88); text-decoration: none; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7.5 5-2.5 5 2.5-1.5-7.5"/></svg>{{ p.who }}的成就</a>
+<a href="Records.html" class="qk gd" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; border-radius: 16px; color: rgba(244,245,238,.88); text-decoration: none; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>使用紀錄</a>
+
+</div>
+</div>
+
+<!-- ===== 下半：淺色面板 ===== -->
+<div class="sheet" style="position: absolute; left: 0; right: 0; top: 350px; bottom: 0; border-radius: 28px 28px 0 0; background: linear-gradient(180deg, rgba(248,247,242,.66) 0%, rgba(244,242,236,.8) 90px, rgba(240,238,231,.55) 100%); -webkit-backdrop-filter: blur(30px) saturate(1.6); backdrop-filter: blur(30px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 -10px 30px rgba(20,28,16,.16)">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 8px; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: rgba(31,29,26,.16)"></span>
+<div id="feed" style="position: absolute; inset: 22px 0 0; overflow-y: auto; padding-bottom: 120px">
+
+<div class="r2" id="banners" role="group" aria-roledescription="輪播" aria-label="精選消息" style="margin: 0 20px; overflow: hidden; border-radius: 22px; touch-action: pan-y">
+<div id="bntrack" style="{{ track }}">
+<a class="bn" href="Badge.html?b=3" style="flex: none; position: relative; width: calc(var(--xb-w, 390px) - 40px); height: calc((var(--xb-w, 390px) - 40px) * .4); border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(90deg, rgba(24,36,20,.78) 0%, rgba(24,36,20,.55) 42%, rgba(24,36,20,0) 66%), url(img/bn1.webp) center/cover">
+<span style="position: absolute; left: 18px; top: 18px; width: 190px"><span style="display: block; font-size: 14px; font-weight: 500; color: #DCEBCF">挑戰中</span><b style="display: block; margin-top: 2px; font-size: 22px; font-weight: 700">七日之雲</b><span style="display: block; margin-top: 4px; font-size: 15px; color: rgba(255,255,255,.92)">{{ left7 }}</span></span>
+<span style="position: absolute; left: 18px; bottom: 16px; display: flex; gap: 5px"><sc-for list="{{ bars7 }}" as="x" hint-placeholder-count="7"><i style="{{ x.s }}"></i></sc-for></span>
+</a>
+<a class="bn" href="Box.html" style="flex: none; position: relative; width: calc(var(--xb-w, 390px) - 40px); height: calc((var(--xb-w, 390px) - 40px) * .4); border-radius: 22px; overflow: hidden; color: #1F1D1A; text-decoration: none; background: linear-gradient(90deg, rgba(250,241,224,.72) 0%, rgba(250,241,224,.4) 36%, rgba(250,241,224,0) 52%), url(img/bn2.webp) center/cover">
+<span style="position: absolute; left: 18px; top: 18px; width: 190px"><span style="display: block; font-size: 14px; font-weight: 500; color: #6F5025">四款各一瓶</span><b style="display: block; margin-top: 2px; font-size: 22px; font-weight: 700">四瓶綜合盒</b><span style="display: block; margin-top: 4px; font-size: 15px; color: #4A443B">NT$880・價格暫定</span></span>
+</a>
+<a class="bn" href="Breathe.html" style="flex: none; position: relative; width: calc(var(--xb-w, 390px) - 40px); height: calc((var(--xb-w, 390px) - 40px) * .4); border-radius: 22px; overflow: hidden; color: #1B2B2F; text-decoration: none; background: linear-gradient(90deg, rgba(232,243,243,.72) 0%, rgba(232,243,243,.45) 42%, rgba(232,243,243,0) 62%), url(img/bn3.webp) center/cover">
+<span style="position: absolute; left: 18px; top: 18px; width: 190px"><span style="display: block; font-size: 14px; font-weight: 500; color: #24485A">出霧時玩</span><b style="display: block; margin-top: 2px; font-size: 22px; font-weight: 700">跟著雲朵呼吸</b><span style="display: block; margin-top: 4px; font-size: 15px; color: #34484D">慢慢吸、慢慢吐</span></span>
+</a>
+<a class="bn" aria-hidden="true" tabindex="-1" href="Badge.html?b=3" style="flex: none; position: relative; width: calc(var(--xb-w, 390px) - 40px); height: calc((var(--xb-w, 390px) - 40px) * .4); border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(90deg, rgba(24,36,20,.78) 0%, rgba(24,36,20,.55) 42%, rgba(24,36,20,0) 66%), url(img/bn1.webp) center/cover">
+<span style="position: absolute; left: 18px; top: 18px; width: 190px"><span style="display: block; font-size: 14px; font-weight: 500; color: #DCEBCF">挑戰中</span><b style="display: block; margin-top: 2px; font-size: 22px; font-weight: 700">七日之雲</b><span style="display: block; margin-top: 4px; font-size: 15px; color: rgba(255,255,255,.92)">{{ left7 }}</span></span>
+<span style="position: absolute; left: 18px; bottom: 16px; display: flex; gap: 5px"><sc-for list="{{ bars7 }}" as="x" hint-placeholder-count="7"><i style="{{ x.s }}"></i></sc-for></span>
+</a>
+</div>
+</div>
+<div class="r2" aria-hidden="true" style="display: flex; justify-content: center; gap: 6px; margin-top: 10px">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="3"><i style="{{ d.s }}"></i></sc-for>
+</div>
+
+<div class="r3" style="padding: 0 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px"><h2 style="margin: 0; font-size: 20px">今天</h2><a href="Member.html?m={{ p.id }}" style="font-size: 15px; text-decoration: none">{{ p.who }}的狀況</a></div>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 10px; padding: 16px; border-radius: 22px; background: #fff">
+<span style="flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: {{ p.bg }}; color: {{ p.fg }}; font-size: 20px; font-weight: 700">{{ p.ini }}</span>
+<span style="flex: 1; min-width: 0"><b style="display: block; font-size: 18px; font-weight: 700; color: {{ todayColor }}">{{ p.today }}</b><span style="display: block; margin-top: 3px; font-size: 14px; color: #6E685E">{{ p.todaySub }}</span></span>
+<sc-if value="{{ notUsed }}" hint-placeholder-val="{{ true }}"><a href="Scan.html" style="flex: none; display: grid; place-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: #4F6644; color: #fff; font-size: 16px; font-weight: 600; text-decoration: none">開始</a></sc-if>
+<sc-if value="{{ used }}" hint-placeholder-val="{{ false }}"><span style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #E3EBDC; color: #3B4D33"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if>
+</div>
+</div>
+
+<div class="r3" style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 22px; padding: 0 20px"><h2 style="margin: 0; font-size: 20px">岫本精選</h2><a href="Shop.html" style="font-size: 15px; text-decoration: none">查看全部</a></div>
+<div class="r3 rail" style="display: flex; gap: 10px; overflow-x: auto; padding: 10px 20px 4px">
+<sc-for list="{{ picks }}" as="p" hint-placeholder-count="4">
+<a class="tile" href="{{ p.href }}" style="flex: none; width: 118px; border-radius: 18px; overflow: hidden; background: #fff; color: #1F1D1A; text-decoration: none">
+<span style="{{ p.top }}"></span>
+<b style="display: block; padding: 10px 12px 12px; font-size: 16px; font-weight: 600; line-height: 1.3">{{ p.label }}</b>
+</a>
+</sc-for>
+</div>
+
+<div class="r4" style="margin: 22px 20px 0; padding: 16px; border-radius: 20px; background: #fff">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 17px; font-weight: 600">{{ p.who }}這週</b><a href="Achieve.html" style="font-size: 15px; text-decoration: none">成就</a></div>
+<div style="display: flex; justify-content: space-between; margin-top: 12px">
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; color: #6E685E"><span class="dd" style="{{ d.style }}"></span>{{ d.label }}</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<sc-if value="{{ sw }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeSw }}" style="position: absolute; inset: 0; z-index: 20; background: rgba(20,26,18,.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: swf .25s both"></div>
+<div role="dialog" aria-label="切換使用者" class="swp" style="position: absolute; z-index: 21; right: 14px; top: 108px; width: 250px; padding: 8px; border-radius: 24px; background: rgba(252,251,247,.78); -webkit-backdrop-filter: blur(26px) saturate(1.8); backdrop-filter: blur(26px) saturate(1.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 24px 48px -16px rgba(20,28,16,.45)">
+<p style="margin: 8px 12px 6px; font-size: 13px; color: #6E685E">現在顯示誰的資料</p>
+<sc-for list="{{ people }}" as="o" hint-placeholder-count="2">
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 16px; background: {{ o.rowBg }}; font: inherit; color: #1F1D1A; text-align: left; cursor: pointer">
+<span style="display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: {{ o.bg }}; color: {{ o.fg }}; font-weight: 700">{{ o.ini }}</span>
+<span style="flex: 1"><b style="display: block; font-size: 16px; font-weight: 600">{{ o.name }}</b><span style="font-size: 13px; color: #6E685E">{{ o.sub }}</span></span>
+<sc-if value="{{ o.isOn }}" hint-placeholder-val="{{ false }}"><svg class="xb-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F6644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>
+</button>
+</sc-for>
+<a href="Family.html" style="display: block; margin-top: 4px; padding: 12px; border-top: .5px solid rgba(60,60,52,.16); font-size: 15px; font-weight: 600; text-decoration: none">{{ manageLabel }}</a>
+</div>
+</sc-if>
+<sc-if value="{{ info }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeInfo }}" style="position: absolute; inset: 0; z-index: 20; background: rgba(20,26,18,.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: swf .25s both"></div>
+<div role="dialog" aria-label="這台的型號" class="swp" style="position: absolute; z-index: 21; left: 20px; right: 20px; top: 128px; padding: 20px; border-radius: 28px; background: rgba(250,249,244,.97); -webkit-backdrop-filter: blur(26px) saturate(1.8); backdrop-filter: blur(26px) saturate(1.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 24px 48px -16px rgba(20,28,16,.45)">
+<div style="display: flex; align-items: center; gap: 18px"><img src="{{ devImg }}" alt="" style="height: 128px; filter: drop-shadow(0 12px 14px rgba(30,40,24,.28))"><span><span style="display: block; font-size: 14px; color: #6E685E">這台是</span><b style="display: block; margin-top: 2px; font-size: 24px; font-weight: 700">{{ devName }}</b><span style="display: block; margin-top: 4px; font-size: 15px; color: #3B4D33">XIUBEN・第十二輪原型</span></span></div>
+<div style="margin-top: 12px"><sc-for list="{{ specs }}" as="r" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: .5px solid rgba(60,60,52,.16); font-size: 15px"><span style="color: #6E685E">{{ r.k }}</span><span style="text-align: right; font-weight: 600">{{ r.v }}</span></div></sc-for></div>
+<button id="infoclose" onClick="{{ closeInfo }}" style="width: 100%; min-height: 52px; margin-top: 10px; border: 0; border-radius: 26px; background: #4F6644; color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer">關閉</button>
+</div>
+</sc-if>
+<nav aria-label="主要分頁" class="xb-nav">
+<span class="bar" aria-hidden="true"><span class="bg"></span></span><span class="dot" aria-hidden="true"></span>
+<a href="Home.html" aria-current="page"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9.5 20v-5h5v5"/></svg></span><span class="nl">今天</span></a>
+<a href="Records.html"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2.5"/><path d="M8 2.5v3M16 2.5v3M4 9.5h16M8 14h4M8 17.5h7"/></svg></span><span class="nl">紀錄</span></a>
+<a href="Scan.html" class="scan"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></svg></span><span class="nl">掃描</span></a>
+<a href="Achieve.html"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7.5 5-2.5 5 2.5-1.5-7.5"/></svg></span><span class="nl">成就</span></a>
+<a href="Shop.html"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="nl">商店</span></a>
+</nav>
+<div style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #1F1D1A"></div>
+</div>
+</template>
+<div id="screen"></div>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { bn: 0, an: false, sw: false, info: false, v: 0 }; }
+  // 橫幅自動輪播：4.5 秒換一張；最後面多放一張第一張，滑到它就悄悄跳回開頭，所以是一直往前循環
+  componentDidMount(){
+    // 長按機器 0.5 秒：看型號；只點一下：提示
+    const d = document.getElementById('devbtn'); let lt = null, tip = null;
+    const open = () => { lt = null; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} this.setState({ info: true }); };
+    d.addEventListener('pointerdown', () => { clearTimeout(lt); lt = setTimeout(open, 500); });
+    d.addEventListener('pointerup', () => { if (!lt) return; clearTimeout(lt); lt = null; if (tip) tip.remove(); const r = d.getBoundingClientRect(); tip = document.createElement('span'); tip.className = 'xb-tip'; tip.textContent = '長按看型號'; tip.style.left = (r.left + r.width / 2) + 'px'; tip.style.bottom = (innerHeight - r.top) + 'px'; document.body.appendChild(tip); setTimeout(() => tip && tip.remove(), 1850); });
+    ['pointerleave', 'pointercancel'].forEach(n => d.addEventListener(n, () => { clearTimeout(lt); lt = null; }));
+    d.addEventListener('contextmenu', e => e.preventDefault());
+    d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState({ info: true }); } });
+    addEventListener('keydown', e => { if (e.key === 'Escape') this.setState({ info: false, sw: false }); });
+    const r = document.getElementById('banners'); if (!r) return;
+    let x0 = null, hold = false, moved = false;
+    const rest = () => { clearTimeout(this.bt); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) this.bt = setTimeout(() => { if (!hold && !document.hidden && !this.state.sw && !this.state.info) this.move(1); rest(); }, 4500); };
+    r.addEventListener('pointerdown', e => { x0 = e.clientX; hold = true; moved = false; });
+    const up = e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; hold = false; if (e.type === 'pointerup' && Math.abs(d) > 30) { moved = true; this.move(d < 0 ? 1 : -1); } rest(); };
+    addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    r.addEventListener('dragstart', e => e.preventDefault());
+    r.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    r.addEventListener('focusin', () => { hold = true; }); r.addEventListener('focusout', () => { hold = false; });
+    rest();
+  }
+  move(d){
+    if (this.mv) return; this.mv = true;
+    const go = () => { this.setState({ bn: this.state.bn + d, an: true }); setTimeout(() => { if (this.state.bn === 3) this.setState({ bn: 0, an: false }); this.mv = false; }, 640); };
+    if (d < 0 && this.state.bn === 0) { this.setState({ bn: 3, an: false }); setTimeout(go, 40); } else go();
+  }
+  renderVals() {
+    const L = ['一', '二', '三', '四', '五', '六', '日'], today = 3;
+    let sm = null; try { sm = localStorage.getItem('xiuben.model'); } catch (e) {}
+    const blk = (this.props.model ?? sm ?? '綠色款') === '黑色款';
+    const S = window.XBS, P = S.person(), kid = S.kidBound();
+    const h = new Date().getHours(), greet = h < 11 ? '早安' : h < 18 ? '午安' : '晚安';
+    const ic = d => d;
+    return {
+      devImg: blk ? 'img/device_k.webp' : 'img/device.webp', devName: '岫本・' + (blk ? '黑色款' : '綠色款'),
+      date: '11 月 26 日・星期四', hello: greet + (P.id === 'kid' ? '，' + P.name : (P.name !== '我' ? '，' + P.name : '')),
+      left7: P.left7 ? '再 ' + P.left7 + ' 天，＋50 雲點' : '拿到了，＋50 雲點', bars7: [0, 1, 2, 3, 4, 5, 6].map(i => ({ s: 'width:18px;height:6px;border-radius:3px;background:' + (i < P.streak ? '#CFE3BF' : 'rgba(255,255,255,.25)') })),
+      p: P, notUsed: !P.usedToday, used: P.usedToday, todayColor: P.usedToday ? '#3B4D33' : '#B4553F',
+      swAria: '切換使用者，現在是' + P.who, sw: this.state.sw, openSw: () => this.setState({ sw: true }), closeSw: () => this.setState({ sw: false }),
+      manageLabel: kid ? '管理綁定的小孩' : '＋ 綁定一位小孩',
+      people: (kid ? ['me', 'kid'] : ['me']).map(id => { const o = S.person(id), on = o.id === P.id; return { name: o.id === 'me' ? o.name + '（帳號本人）' : o.name, ini: o.ini, sub: o.meta, bg: o.bg, fg: o.fg, isOn: on, on: on ? 'true' : 'false', rowBg: on ? 'rgba(79,102,68,.12)' : 'transparent', pick: () => { S.setProfile(o.id); this.setState({ sw: false, v: this.state.v + 1 }); } }; }),
+            info: this.state.info, closeInfo: () => this.setState({ info: false }),
+      specs: [['編號', blk ? 'XIUBEN-B21C' : 'XIUBEN-3F7A'], ['顏色', blk ? '黑色' : '綠色'], ['高度', '250／300／350 mm 三段'], ['充電', 'USB-C'], ['電量', '82%']].map(r => ({ k: r[0], v: r[1] })),
+      track: 'display:flex;gap:12px;width:max-content;transform:translateX(calc((var(--xb-w, 390px) - 28px) * ' + -this.state.bn + '));transition:' + (this.state.an ? 'transform .6s cubic-bezier(.16,1,.3,1)' : 'none'),
+      dots: [0, 1, 2].map(k => ({ s: 'display:block;height:6px;border-radius:3px;transition:width .35s cubic-bezier(.16,1,.3,1),background .3s;width:' + (this.state.bn % 3 === k ? 18 : 6) + 'px;background:' + (this.state.bn % 3 === k ? '#4F6644' : 'rgba(31,29,26,.18)') })),
+      picks: [
+        ['Single.html?i=0', '補充藥瓶', 'img/bottle1.webp', '#E3EBDC'],
+        ['Product.html?p=device', '岫本主機', 'img/device.webp', '#E6EDE2'],
+        ['Rewards.html', '用雲點換', 'img/coin.webp', '#F3E7CF'],
+        ['Product.html?p=wick', '棉芯替換包', 'img/wick.webp?2', '#EEE7DA']].map(p => ({ href: p[0], label: p[1], art: '',
+          top: 'display:block;height:96px;background:' + p[3] + (p[2] ? ' url("' + p[2] + '") center ' + (/wick/.test(p[2]) ? '50%/auto 86px' : /coin/.test(p[2]) ? '50%/auto 70px' : '70%/auto 84px') + ' no-repeat' : '') })),
+      week: L.map((l, i) => ({ label: l, style: 'display:block;width:28px;height:28px;border-radius:50%;animation-delay:' + (0.5 + i * 0.07) + 's;' + (window.XBS.person().week[i] ? 'background:#4F6644' : i === today ? 'border:2px solid #4F6644;box-sizing:border-box' : 'background:#E6E1D6') }))
+    };
+  }
+}
+
+dcMount(Component, {});
+</script>
+</body></html>

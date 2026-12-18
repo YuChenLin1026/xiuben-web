@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F4F1EB">
+<title>岫本・建立帳號</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1F1D1A;-webkit-tap-highlight-color:transparent}#screen{position:fixed;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}</style>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#4F6644}a:hover{color:#3B4D33}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r1{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+
+/* ---------- 步驟進度條 ---------- */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px}
+.track{position:absolute;left:12.5%;right:12.5%;top:17px;height:4px;border-radius:2px;background:#E4DDD1;overflow:hidden}
+.track i{display:block;height:100%;background:#4F6644;transform-origin:0 50%;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:14px;color:#8A8478;transition:color .3s}
+.dot{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;box-sizing:border-box;background:#ECE6DB;border:2px solid #ECE6DB;color:#8A8478;font-size:15px;font-weight:700;
+  transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s,border-color .3s,box-shadow .35s,color .3s}
+.st.on{color:#1F1D1A;font-weight:600}
+.st.on .dot{background:#fff;border-color:#4F6644;color:#3B4D33;transform:scale(1.12);box-shadow:0 0 0 6px rgba(79,102,68,.16),0 4px 10px -2px rgba(47,60,42,.25)}
+.st.done{color:#3B4D33}
+.st.done .dot{background:#4F6644;border-color:#4F6644;color:#fff}
+.tick{animation:tick .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes tick{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* ---------- 表單 ---------- */
+.fld{display:block;margin-top:14px}
+.fld span{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.fld input{width:100%;box-sizing:border-box;min-height:54px;padding:0 16px;border-radius:16px;border:2px solid #E4DDD1;background:#fff;font:inherit;font-size:17px;color:#1F1D1A;outline:none;transition:border-color .2s,box-shadow .2s}
+.fld input:focus{border-color:#4F6644;box-shadow:0 0 0 4px rgba(79,102,68,.14)}
+.fld.bad input{border-color:#B4553F}
+.fld em{display:block;margin-top:6px;font-style:normal;font-size:14px;color:#B4553F}
+.opt{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:14px 16px;border-radius:20px;border:2px solid transparent;background:#fff;font:inherit;color:#1F1D1A;text-align:left;cursor:pointer;transition:border-color .25s,background .25s,transform .15s}
+.opt[aria-pressed="true"]{border-color:#4F6644;background:#F6F9F2}
+.opt:active{transform:scale(.98)}
+.opt:disabled{cursor:default}
+.box{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #BDB5A8;box-sizing:border-box;color:#fff;transition:background .25s,border-color .25s}
+.opt[aria-pressed="true"] .box{background:#4F6644;border-color:#4F6644}
+.btn{min-height:56px;border-radius:28px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;transition:transform .15s,background .25s,opacity .25s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:default}
+.shake{animation:shake .38s cubic-bezier(.16,1,.3,1)}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+
+/* 深色照片＋玻璃版 */
+.rg .st{color:rgba(255,255,255,.6)}.rg .st.on{color:#fff}.rg .st.done{color:#D8EBC9}
+.rg .dot{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.75)}
+.rg .st.on .dot{background:#fff;border-color:#fff;color:#2F3E2A;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 6px 14px -4px rgba(0,0,0,.4)}
+.rg .st.done .dot{background:#A7C79B;border-color:#A7C79B;color:#1F2A1C}
+.rg .track{background:rgba(255,255,255,.22)}.rg .track i{background:#A7C79B}
+.rg .fld input{border-radius:28px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-align:center}
+.rg .fld input::placeholder{color:rgba(255,255,255,.72)}
+.rg .fld input:focus{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.16)}
+.rg .fld span{text-align:center}
+.rg .fld.bad input{border-color:#F1A48F}.rg .fld em{color:#FFC7B8;text-align:center}
+.rg .opt{background:rgba(255,255,255,.12);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.14)}
+.rg .opt[aria-pressed="true"]{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.75)}
+.rg .opt .box{border-color:rgba(255,255,255,.6)}.rg .opt[aria-pressed="true"] .box{background:#A7C79B;border-color:#A7C79B;color:#1F2A1C}
+.rg .opt span[style*="color"]{color:rgba(255,255,255,.72) !important}
+.rg h1{color:#fff;text-align:center}.rg #pane>p{text-align:center}
+@media (prefers-reduced-motion:reduce){.track i,.dot,.tick,.shake,.r1{transition:none;animation:none}}
+</style>
+
+<link rel="stylesheet" href="xb.css?v=20261212c"><script src="xb-motion.js?v=20261212c"></script><script src="xb-store.js?v=20261212c"></script>
+<script src="sound.js"></script>
+<script src="dc.js?v=20261212c"></script>
+</head><body>
+<template id="tpl">
+<div class="rg" style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #2A3526; color: #fff; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif; padding: 62px 20px 0">
+<div class="xb-photo" aria-hidden="true" style="background-image: url(img/bg_mist.webp); filter: blur(6px) saturate(1.2); opacity: .95"></div><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,40,26,.25), rgba(30,40,26,.55))"></div>
+<div class="gd" aria-hidden="true" style="position: absolute; left: 12px; right: 12px; top: 112px; bottom: 112px; border-radius: 32px"></div>
+<a href="index.html" style="position: relative; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; font-size: 17px; text-decoration: none; color: #fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>歡迎</a>
+
+<div class="steps r1" style="margin: 34px 8px 0" role="list" aria-label="註冊進度，第 {{ num }} 步，共 4 步">
+<div class="track" aria-hidden="true"><i style="transform: scaleX({{ fill }})"></i></div>
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="4">
+<div class="st {{ d.cls }}" role="listitem" aria-current="{{ d.cur }}">
+<span class="dot">
+<sc-if value="{{ d.isDone }}" hint-placeholder-val="{{ false }}"><svg class="tick" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>
+<sc-if value="{{ d.notDone }}" hint-placeholder-val="{{ true }}">{{ d.n }}</sc-if>
+</span>{{ d.label }}</div>
+</sc-for>
+</div>
+
+<div id="pane" style="position: relative; margin: 22px 10px 0">
+<h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 30px">{{ title }}</h1>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.78)">{{ sub }}</p>
+
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+<label class="fld {{ e.nameCls }}"><span>怎麼稱呼你</span><input type="text" autocomplete="nickname" placeholder="例如：小雯、林爸爸" value="{{ f.name }}" onInput="{{ setName }}" maxlength="12"><sc-if value="{{ e.name }}" hint-placeholder-val="{{ false }}"><em>{{ e.name }}</em></sc-if></label>
+<label class="fld {{ e.phoneCls }}"><span>手機號碼</span><input type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xx xxx xxx" value="{{ f.phone }}" onInput="{{ setPhone }}" maxlength="10"><sc-if value="{{ e.phone }}" hint-placeholder-val="{{ false }}"><em>{{ e.phone }}</em></sc-if></label>
+<label class="fld {{ e.pwCls }}"><span>設定密碼</span><input type="password" autocomplete="new-password" placeholder="至少 6 個字" value="{{ f.pw }}" onInput="{{ setPw }}"><sc-if value="{{ e.pw }}" hint-placeholder-val="{{ false }}"><em>{{ e.pw }}</em></sc-if></label>
+</sc-if>
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 8px">
+<sc-for list="{{ people }}" as="p" hint-placeholder-count="4">
+<button class="opt" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" disabled="{{ p.lock }}">
+<span style="{{ p.av }}">{{ p.ini }}</span>
+<span style="flex: 1"><b style="display: block; font-size: 17px; font-weight: 600">{{ p.name }}</b><span style="display: block; margin-top: 2px; font-size: 14px; color: rgba(255,255,255,.72)">{{ p.sub }}</span></span>
+<span class="box"><sc-if value="{{ p.isOn }}" hint-placeholder-val="{{ false }}"><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if></span>
+</button>
+</sc-for>
+<p style="margin: 12px 2px 0; font-size: 14px; color: rgba(255,255,255,.72)">只有自己用也可以，之後在首頁右上角再綁定。</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 8px">
+<sc-for list="{{ models }}" as="m" hint-placeholder-count="3">
+<button class="opt" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height: 92px">
+<sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ m.img }}" alt="" style="width: 44px; height: 70px; object-fit: contain"></sc-if>
+<sc-if value="{{ m.noImg }}" hint-placeholder-val="{{ false }}"><span style="display: grid; place-items: center; width: 44px; height: 70px; color: #8A8478"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></sc-if>
+<span style="flex: 1"><b style="display: block; font-size: 17px; font-weight: 600">{{ m.name }}</b><span style="display: block; margin-top: 2px; font-size: 14px; color: rgba(255,255,255,.72)">{{ m.sub }}</span></span>
+<span class="box"><sc-if value="{{ m.isOn }}" hint-placeholder-val="{{ false }}"><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div class="gd" style="margin-top: 18px; padding: 6px 16px; border-radius: 20px; background: #fff">
+<sc-for list="{{ summary }}" as="r" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: .5px solid rgba(255,255,255,.2); font-size: 15px"><span style="color: rgba(255,255,255,.72)">{{ r.k }}</span><b style="font-weight: 600; text-align: right">{{ r.v }}</b></div>
+</sc-for>
+</div>
+<p style="margin: 14px 2px 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.72)">這是原型，資料只存在這支手機。</p>
+</sc-if>
+</div>
+
+<sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 20px; right: 20px; bottom: 40px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px">
+<button class="btn" onClick="{{ prev }}" disabled="{{ isFirst }}" style="border: 1.5px solid rgba(255,255,255,.55); background: transparent; color: #fff">上一步</button>
+<button class="btn" id="next" onClick="{{ next }}" style="border: 0; background: #fff; color: #1F2A1C">{{ nextLabel }}</button>
+</div>
+</sc-if>
+<sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 20px; right: 20px; bottom: 40px; display: grid; gap: 10px">
+<a class="btn" href="{{ goHref }}" style="display: grid; place-items: center; background: #fff; color: #1F2A1C; text-decoration: none">{{ goLabel }}</a>
+<button class="btn" onClick="{{ prev }}" style="min-height: 48px; border: 0; background: none; color: #fff; font-size: 15px">上一步，修改資料</button>
+</div>
+</sc-if>
+<div style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #fff"></div>
+</div>
+</template>
+<div id="screen"></div>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p);
+    // 展示用：Register.html?step=2 直接打開第 3 步（帶示範資料）
+    const st = Math.max(0, Math.min(3, parseInt(p.step, 10) || 0));
+    this.state = { i: st, tried: false, f: st ? { name: '小雯', phone: '0912345678', pw: 'xiuben' } : { name: '', phone: '', pw: '' }, who: [true, true], model: 0 }; }
+  errs() {
+    const f = this.state.f;
+    return {
+      name: f.name.trim() ? '' : '請填稱呼，家人會看到這個名字',
+      phone: /^09\d{8}$/.test(f.phone) ? '' : '手機號碼是 09 開頭的 10 位數字',
+      pw: f.pw.length >= 6 ? '' : '密碼至少 6 個字'
+    };
+  }
+  go(d) {
+    const pane = document.getElementById('pane');
+    if (this.state.i + d === 3) { try { localStorage.setItem('xiuben.user', JSON.stringify({ name: this.state.f.name.trim() })); } catch (e) {} if (window.XBS) { XBS.setKidBound(this.state.who[1]); XBS.setProfile('me'); } }
+    this.setState({ i: this.state.i + d, tried: false });
+    // 內容往前推／往回滑
+    if (pane && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      requestAnimationFrame(() => pane.animate([{ opacity: 0, transform: 'translateX(' + (d > 0 ? 28 : -28) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }));
+  }
+  renderVals() {
+    const s = this.state, n = 4, L = ['帳號', '家人', '機器', '完成'];
+    const E = s.tried ? this.errs() : { name: '', phone: '', pw: '' };
+    const set = k => e => { const v = k === 'phone' ? e.target.value.replace(/\D/g, '') : e.target.value; this.setState({ f: Object.assign({}, this.state.f, { [k]: v }) }); };
+    const P = [['我', '我', '帳號本人', '#F0E2CF', '#7A5A2E'], ['孩', '綁定一位小孩', '小孩用時機身收合 250 mm，紀錄和獎章分開算', '#E3EBDC', '#3B4D33']];
+    const M = [['岫本・綠色款', '機身側面貼紙上寫 GREEN', 'img/device.webp'], ['岫本・黑色款', '機身側面貼紙上寫 BLACK', 'img/device_k.webp'], ['還沒拿到機器', '之後在首頁再配對', '']];
+    const T = [['建立帳號', '先認識你，紀錄和雲點都會記在這個帳號。'], ['要綁定小孩嗎？', '一個帳號可以綁定一位小孩。首頁一次顯示一個人，右上角就能切換。'], ['你的岫本', '選你家的那一台，下一步會用 Wi-Fi 配對。'], ['都好了', '確認一下，之後都可以在設定裡改。']];
+    const who = s.who[1] ? '我＋一位小孩' : '只有我';
+    return {
+      num: s.i + 1, fill: (s.i / (n - 1)).toFixed(3), title: T[s.i][0], sub: T[s.i][1],
+      dots: L.map((l, k) => ({ label: l, n: k + 1, isDone: k < s.i, notDone: k >= s.i, cls: k < s.i ? 'done' : k === s.i ? 'on' : '', cur: k === s.i ? 'step' : 'false' })),
+      s0: s.i === 0, s1: s.i === 1, s2: s.i === 2, s3: s.i === 3,
+      f: s.f, e: Object.assign({}, E, { nameCls: E.name ? 'bad' : '', phoneCls: E.phone ? 'bad' : '', pwCls: E.pw ? 'bad' : '' }),
+      setName: set('name'), setPhone: set('phone'), setPw: set('pw'),
+      people: P.map((p, k) => ({ ini: p[0], name: p[1], sub: p[2], on: s.who[k] ? 'true' : 'false', isOn: s.who[k], lock: k === 0,
+        av: 'flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-family:"Noto Serif TC",serif;font-weight:700;font-size:17px;background:' + p[3] + ';color:' + p[4],
+        pick: () => { if (k === 0) return; this.setState({ who: [true, !s.who[1]] }); } })),
+      models: M.map((m, k) => ({ name: m[0], sub: m[1], img: m[2], hasImg: !!m[2], noImg: !m[2], on: s.model === k ? 'true' : 'false', isOn: s.model === k, pick: () => this.setState({ model: k }) })),
+      summary: [{ k: '稱呼', v: s.f.name.trim() || '—' }, { k: '手機', v: s.f.phone ? s.f.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') : '—' }, { k: '使用者', v: who }, { k: '機器', v: M[s.model][0] }],
+      isFirst: s.i === 0, notLast: s.i < n - 1, isLast: s.i === n - 1,
+      nextLabel: s.i === n - 2 ? '完成' : '下一步',
+      goHref: s.model < 2 ? 'index.html?model=' + encodeURIComponent(M[s.model][0].replace('岫本・', '')) : 'Home.html',
+      goLabel: s.model < 2 ? '開始配對岫本' : '先進入岫本',
+      prev: () => { if (s.i > 0) this.go(-1); },
+      next: () => {
+        if (s.i === 0) {
+          const e = this.errs();
+          if (e.name || e.phone || e.pw) {
+            this.setState({ tried: true });
+            requestAnimationFrame(() => { const b = document.getElementById('next'); if (b) b.animate([{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-4px)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }); const bad = document.querySelector('.fld.bad input'); if (bad) bad.focus(); });
+            return;
+          }
+        }
+        this.go(1);
+      }
+    };
+  }
+}
+
+dcMount(Component, {});
+</script>
+</body></html>

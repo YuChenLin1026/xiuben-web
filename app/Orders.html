@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F4F1EB">
+<title>岫本・我的訂單</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1F1D1A;-webkit-tap-highlight-color:transparent}#screen{position:fixed;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}</style>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#4F6644}a:hover{color:#3B4D33}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r1{animation:rise .5s cubic-bezier(.16,1,.3,1) both}.r2{animation:rise .5s .08s cubic-bezier(.16,1,.3,1) both}
+.row{transition:transform .15s}.row:active{transform:scale(.98)}
+</style>
+
+<link rel="stylesheet" href="xb.css?v=20261212c"><script src="xb-motion.js?v=20261212c"></script><script src="xb-store.js?v=20261212c"></script>
+<script src="sound.js"></script>
+<script src="dc.js?v=20261212c"></script>
+</head><body>
+<template id="tpl">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F4F1EB; color: #1F1D1A; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif; padding: 62px 20px 0">
+<a href="{{ backHref }}" style="display: inline-flex; align-items: center; gap: 2px; min-height: 44px; font-size: 17px; text-decoration: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>{{ backLabel }}</a>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<h1 class="r1" style="margin: 4px 0 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 30px">我的訂單</h1>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<div class="r2" style="margin-top: 60px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<b style="font-size: 18px; font-weight: 600">還沒有訂單</b><span style="font-size: 15px; color: #6E685E">在商店買的東西，會出現在這裡。</span>
+<a href="Shop.html" style="display: grid; place-items: center; min-height: 48px; padding: 0 24px; margin-top: 6px; border-radius: 24px; background: #4F6644; color: #fff; font-size: 16px; font-weight: 600; text-decoration: none">去商店逛逛</a>
+</div>
+</sc-if>
+<div class="r2" style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px; max-height: 660px; overflow-y: auto">
+<sc-for list="{{ orders }}" as="o" hint-placeholder-count="2">
+<a class="row" href="{{ o.href }}" style="display: block; padding: 14px 16px; border-radius: 18px; background: #fff; color: #1F1D1A; text-decoration: none">
+<div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 16px; font-weight: 600">{{ o.no }}</b><span style="padding: 4px 10px; border-radius: 12px; background: #EEF2E8; color: #3B4D33; font-size: 13px; font-weight: 600">{{ o.status }}</span></div>
+<div style="margin-top: 6px; font-size: 14px; color: #6E685E">{{ o.date }}・{{ o.items }}</div>
+<div style="margin-top: 4px; font-size: 16px; font-weight: 600">{{ o.total }}</div>
+</a>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<h1 class="r1" style="margin: 4px 0 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 26px">{{ d.no }}</h1>
+<p class="r1" style="margin: 4px 0 0; font-size: 15px; color: #6E685E">{{ d.date }} 成立・{{ d.pay }}</p>
+<ol class="r2" style="list-style: none; margin: 18px 0 0; padding: 16px; border-radius: 18px; background: #fff">
+<sc-for list="{{ d.track }}" as="t" hint-placeholder-count="3">
+<li style="display: flex; gap: 12px; align-items: flex-start; padding: 6px 0">
+<span style="{{ t.dot }}"></span>
+<span><b style="{{ t.ts }}">{{ t.t }}</b><span style="display: block; font-size: 14px; color: #6E685E">{{ t.s }}</span></span>
+</li>
+</sc-for>
+</ol>
+<div class="r2" style="margin-top: 12px; padding: 4px 16px; border-radius: 18px; background: #fff; font-size: 15px">
+<sc-for list="{{ d.lines }}" as="l" hint-placeholder-count="2">
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EFE9DF"><span>{{ l.name }}・{{ l.sub }} ×{{ l.q }}</span><span>{{ l.amt }}</span></div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EFE9DF"><span style="color: #6E685E">寄到</span><span style="text-align: right; max-width: 230px">{{ d.to }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 18px"><b>合計</b><b>{{ d.total }}</b></div>
+</div>
+<a href="Shop.html" style="position: absolute; left: 20px; right: 20px; bottom: 44px; display: grid; place-items: center; min-height: 56px; border-radius: 28px; background: #4F6644; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none">再買一次</a>
+</sc-if>
+<div style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #1F1D1A"></div>
+</div>
+</template>
+<div id="screen"></div>
+<script>
+
+class Component extends DCLogic {
+  renderVals() {
+    const S = window.XBS, fmt = S.fmt, no = this.props.no, os = S.get().orders, o = no && S.order(no);
+    const day = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+    // 原型：成立後就算「備貨中」，示範三段進度
+    const T = o ? [['訂單成立', day(o.at), 1], ['備貨中', '倉庫正在打包', 1], [o.info.ship === 'store' ? '送到門市' : '配送中', '預計 ' + (o.info.ship === 'store' ? '3–4' : '2–3') + ' 天', 0], ['已送達', o.info.ship === 'store' ? '到門市後會傳簡訊' : '到貨後掃瓶蓋開始用', 0]] : [];
+    return {
+      isList: !o, isDetail: !!o, none: !os.length,
+      backHref: o ? 'Orders.html' : 'Cart.html', backLabel: o ? '我的訂單' : '購物車',
+      orders: os.map(x => ({ no: x.no, href: 'Orders.html?no=' + x.no, date: day(x.at), status: '備貨中', total: fmt(x.totals.total),
+        items: x.lines.map(l => l.name).filter((v, i, a) => a.indexOf(v) === i).join('、') })),
+      d: o ? { no: o.no, date: day(o.at), pay: o.info.pay, total: fmt(o.totals.total),
+        to: o.info.ship === 'store' ? o.info.store + '（超商取貨）' : o.info.city + ' ' + o.info.addr,
+        lines: o.lines.map(l => ({ name: l.name, sub: l.sub, q: l.q, amt: fmt(l.price * l.q) })),
+        track: T.map((t, i) => ({ t: t[0], s: t[1], ts: 'display:block;font-size:16px;font-weight:600;color:' + (t[2] ? '#1F1D1A' : '#8A8478'),
+          dot: 'flex:none;width:14px;height:14px;margin-top:4px;border-radius:50%;box-sizing:border-box;' + (t[2] ? 'background:#4F6644' : 'border:2px solid #CFC6B6') })) } : {}
+    };
+  }
+}
+
+dcMount(Component, {});
+</script>
+</body></html>

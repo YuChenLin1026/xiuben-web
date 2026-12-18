@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F4F1EB">
+<title>岫本・商品</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1F1D1A;-webkit-tap-highlight-color:transparent}#screen{position:fixed;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}</style>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#4F6644}a:hover{color:#3B4D33}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r1{animation:rise .5s .1s both}.r2{animation:rise .5s .2s both}.r3{animation:rise .5s .3s both}
+.hero img{transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.sw{transition:box-shadow .25s,transform .15s}.sw:active{transform:scale(.94)}
+.add{transition:transform .15s}.add:active{transform:scale(.97)}
+</style>
+
+<link rel="stylesheet" href="xb.css?v=20261212c"><script src="xb-motion.js?v=20261212c"></script><script src="xb-store.js?v=20261212c"></script>
+<script src="sound.js"></script>
+<script src="dc.js?v=20261212c"></script>
+</head><body>
+<template id="tpl">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F4F1EB; color: #1F1D1A; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif">
+<div class="hero" style="position: relative; height: 380px; overflow: hidden; border-radius: 0 0 36px 36px; background: {{ heroBg }}">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 60px; width: 320px; height: 320px; margin-left: -160px; border-radius: 50%; background: radial-gradient(circle at 45% 40%, rgba(255,255,255,.8), rgba(255,255,255,.15) 70%)"></span>
+<sc-if value="{{ isDevice }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ shots }}" as="p" hint-placeholder-count="2">
+<img src="{{ p.src }}" alt="{{ p.alt }}" style="{{ p.style }}">
+</sc-for>
+</sc-if>
+<sc-if value="{{ isWick }}" hint-placeholder-val="{{ true }}">
+<img src="img/wick.webp?2" alt="棉芯" style="position: absolute; left: 50%; top: 84px; width: 244px; margin-left: -122px; filter: drop-shadow(0 22px 20px rgba(60,50,30,.28))">
+</sc-if>
+<a href="Shop.html" aria-label="返回商店" class="gb" style="position: absolute; left: 20px; top: 54px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #1F1D1A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+<a href="Cart.html" aria-label="{{ cartAria }}" class="gb" style="position: absolute; right: 20px; top: 54px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #1F1D1A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span style="position: absolute; right: -2px; top: -2px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #B4553F; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center"><b class="xb-roll">{{ n }}</b></span></a>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 380px; bottom: 104px; overflow-y: auto; padding: 0 20px">
+<div class="r1" style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: 18px">
+<h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 30px">{{ title }}</h1>
+<b style="font-size: 20px">{{ unit }}</b>
+</div>
+<p class="r1" style="margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: #6E685E">{{ lead }}</p>
+
+<sc-if value="{{ isDevice }}" hint-placeholder-val="{{ false }}">
+<div class="r2" role="radiogroup" aria-label="顏色" style="display: flex; align-items: center; gap: 12px; margin-top: 14px">
+<sc-for list="{{ colors }}" as="c" hint-placeholder-count="2">
+<button class="sw" role="radio" onClick="{{ c.pick }}" aria-checked="{{ c.on }}" aria-label="{{ c.label }}" style="{{ c.style }}"></button>
+</sc-for>
+<span style="font-size: 15px; font-weight: 600">{{ colorName }}</span>
+</div>
+</sc-if>
+
+<div class="r2" style="margin-top: 14px; background: #fff; border-radius: 18px; padding: 4px 16px">
+<sc-for list="{{ specs }}" as="r" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid #EFE9DF; font-size: 15px"><span style="color: #6E685E; flex: none">{{ r.k }}</span><span style="text-align: right">{{ r.v }}</span></div>
+</sc-for>
+</div>
+<p class="r3" style="margin: 10px 2px 0; font-size: 13px; color: #6E685E">價格暫定。{{ note }}</p>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; align-items: center; gap: 12px">
+<div role="group" aria-label="數量" class="gb" style="display: flex; align-items: center; height: 56px; border-radius: 18px">
+<button onClick="{{ dec }}" aria-label="減少" style="width: 44px; height: 44px; border: 0; background: none; font: inherit; font-size: 20px; cursor: pointer; color: #1F1D1A">−</button><b class="xb-roll" style="min-width: 18px; text-align: center; font-size: 17px">{{ q }}</b><button onClick="{{ inc }}" aria-label="增加" style="width: 44px; height: 44px; border: 0; background: none; font: inherit; font-size: 20px; cursor: pointer; color: #1F1D1A">+</button>
+</div>
+<a class="add" href="Cart.html" onClick="{{ addCart }}" style="flex: 1; display: grid; place-items: center; min-height: 56px; border-radius: 18px; background: #3E5536; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 12px 22px -12px rgba(40,60,32,.8)">加入購物車・{{ total }}</a>
+</div>
+</div>
+</template>
+<div id="screen"></div>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { c: (+p.c === 1) ? 1 : 0, q: 1, dev: p.p === 'device' }; }
+  renderVals() {
+    const s = this.state, S = window.XBS, fmt = S ? S.fmt : (n => 'NT$' + n);
+    const dev = s.dev, id = dev ? (s.c ? 'devK' : 'devG') : 'wick', item = S ? S.CAT[id] : { price: dev ? 4980 : 180 };
+    const C = [['綠色款', 'img/device.webp', '#9DB38E'], ['黑色款', 'img/device_k.webp', '#2A2A28']];
+    return {
+      isDevice: dev, isWick: !dev, heroBg: dev ? 'linear-gradient(170deg,#E4EDDC,#C9DBBE)' : 'linear-gradient(170deg,#F1E8D8,#DFCFB2)',
+      n: S ? S.count() : 0, cartAria: '購物車，' + (S ? S.count() : 0) + ' 件',
+      shots: C.map((c, i) => ({ src: c[1], alt: '岫本主機' + c[0], style: 'position:absolute;left:50%;bottom:18px;height:300px;margin-left:-70px;filter:drop-shadow(0 24px 22px rgba(30,40,24,.3));transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1);opacity:' + (s.c === i ? 1 : 0) + ';transform:translateY(' + (s.c === i ? 0 : 14) + 'px)' })),
+      colors: C.map((c, i) => ({ label: c[0], on: s.c === i ? 'true' : 'false', pick: () => this.setState({ c: i }),
+        style: 'width:34px;height:34px;border-radius:50%;border:3px solid #F4F1EB;cursor:pointer;background:' + c[2] + ';box-shadow:0 0 0 2px ' + (s.c === i ? '#4F6644' : '#CFC6B6') })),
+      colorName: C[s.c][0],
+      title: dev ? '岫本主機' : '棉芯替換包', unit: fmt(item.price),
+      lead: dev ? '大人和小孩都能用的草本霧化機。機身可伸縮 250／300／350 mm，孩子坐著、大人站著都剛好。' : '每次用完換一支新的棉芯。',
+      specs: dev ? [{ k: '高度', v: '250 mm（可拉高到 350 mm）' }, { k: '每次', v: '10 分鐘，最長 15 分鐘' }, { k: '充電', v: 'USB-C，內建電池' }, { k: '連線', v: '手機連機器的 Wi-Fi' }, ]
+                 : [{ k: '數量', v: '30 支，約一個月' }, { k: '適用', v: '岫本主機的藥杯' }, { k: '怎麼換', v: '取出藥杯 → 拔舊棉芯 → 插入新的' }],
+      note: dev ? '外觀為設計階段渲染圖。' : '圖片為包裝示意。可以用 250 雲點免費兌換一包。',
+      q: s.q, inc: () => this.setState({ q: Math.min(9, s.q + 1) }), dec: () => this.setState({ q: Math.max(1, s.q - 1) }),
+      total: fmt(item.price * s.q),
+      addCart: () => { if (S) S.add(id, s.q); }
+    };
+  }
+}
+
+dcMount(Component, {});
+</script>
+</body></html>

@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>岫本</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="岫本">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="ipad/icon.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;background:#060606;color:#F6EEE0;font-family:"PingFang TC","Noto Sans TC",sans-serif;font-weight:300;display:flex;align-items:center;justify-content:center;text-align:center;-webkit-font-smoothing:antialiased}
+main{width:min(560px,86vw)}
+img{width:96px;height:96px;border-radius:22px;margin:0 auto 28px;display:block}
+h1{font-family:"Songti TC","Noto Serif TC",serif;font-weight:500;font-size:34px;letter-spacing:.3em;margin:0 0 8px;text-indent:.3em}
+#msg{white-space:pre-line;color:#A8A093;font-size:17px;line-height:1.8;min-height:3.6em;margin:18px 0 22px}
+.bar{height:6px;border-radius:3px;background:#24221E;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#D6B88A;transition:width .3s}
+#num{color:#A8A093;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+.steps{display:none;text-align:left;margin:26px auto 0;color:#DAD9D4;font-size:16px;line-height:2;background:#141310;border-radius:14px;padding:16px 22px}
+.steps b{color:#D6B88A;font-weight:500}
+button{margin-top:28px;font:inherit;font-size:18px;color:#060606;background:#D6B88A;border:0;border-radius:999px;padding:14px 40px;display:none}
+button.alt{background:none;color:#A8A093;border:1px solid #3a372f;font-size:15px;padding:10px 24px}
+</style></head><body><main>
+<img src="ipad/icon.png" alt="">
+<h1>岫本</h1>
+<p id="msg">準備中…</p>
+<div class="bar"><i id="bar"></i></div>
+<p id="num"></p>
+<div class="steps" id="steps">下載完成。現在把它放到主畫面：<br>
+① 點 Safari 上方或下方的 <b>分享</b> 按鈕（方框加往上的箭頭）<br>
+② 選 <b>加入主畫面</b>，再按 <b>加入</b><br>
+③ 之後都從主畫面的 <b>岫本</b> 圖示打開，沒有網路也能看</div>
+<button id="go">開啟岫本網站</button>
+<button id="again" class="alt">重新檢查更新</button>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const MB=n=>(n/1048576).toFixed(0);
+function say(t){$('msg').textContent=t}
+$('go').onclick=()=>location.href='index.html';
+$('again').onclick=()=>location.reload();
+
+async function run(){
+  if(!('serviceWorker' in navigator)||!('caches' in window)){say('這個瀏覽器不支援離線存檔，請用 iPad 的 Safari 開這個網址。');return}
+  await navigator.serviceWorker.register('sw.js');
+  await navigator.serviceWorker.ready;
+  try{await navigator.storage?.persist?.()}catch(e){}
+  let list;
+  try{list=await (await fetch('ipad-files.json',{cache:'no-store'})).json()}
+  catch(e){list=null}
+  const name='xiuben-'+(list?list.version:'');
+  const have=(await caches.keys()).filter(k=>k.startsWith('xiuben-'));
+  if(!list){                                   // 沒網路
+    if(have.length){say('已存在這台 iPad 裡，可以離線觀看。');done(true)}
+    else say('需要網路才能第一次下載，請先連上 Wi-Fi。');
+    return;
+  }
+  const cache=await caches.open(name);
+  const files=list.files.concat([{path:'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',size:131000}]);
+  const total=files.reduce((a,f)=>a+f.size,0);
+  let got=0,fail=[];
+  for(const f of files){                       // 舊版已經存過的同名檔案照樣重抓，確保是新版本
+    const key=new URL(f.as||f.path,location.href).href;
+    if(await cache.match(key)){got+=f.size;continue}
+    say('正在把網站、影片和 APP 存進這台 iPad…\n下載中請不要關掉這一頁。');
+    let ok=false;
+    for(let t=0;t<3&&!ok;t++){
+      try{
+        const r=await fetch(new URL(f.path,location.href).href,{cache:'reload'});
+        if(!r.ok)throw Error(r.status);
+        await cache.put(key,r);ok=true;
+      }catch(e){await new Promise(z=>setTimeout(z,1500))}
+    }
+    if(!ok)fail.push(f.path);
+    got+=f.size;
+    $('bar').style.width=(got/total*100).toFixed(1)+'%';
+    $('num').textContent=MB(got)+' / '+MB(total)+' MB';
+  }
+  $('bar').style.width='100%';$('num').textContent=MB(total)+' MB';
+  if(fail.length){say('有 '+fail.length+' 個檔案沒下載成功，網路穩一點後按「重新檢查更新」。');$('again').style.display='inline-block';return}
+  for(const k of have) if(k!==name) await caches.delete(k);   // 刪掉舊版本
+  localStorage.setItem('xiuben-offline',list.version);
+  say('已全部存進這台 iPad，沒有網路也能看。');
+  done(false);
+}
+function done(offline){
+  $('go').style.display='inline-block';
+  if(!solo)$('steps').style.display='block';
+  else if(!offline)$('again').style.display='inline-block';
+  if(solo)setTimeout(()=>location.href='index.html',1200);   // 從主畫面打開：直接進網站
+}
+run().catch(e=>say('出了點問題：'+e.message+'。請重新整理這一頁。'));
+</script></body></html>

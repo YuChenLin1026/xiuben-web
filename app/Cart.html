@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F4F1EB">
+<title>岫本・購物車與結帳</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1F1D1A;-webkit-tap-highlight-color:transparent}#screen{position:fixed;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}</style>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#4F6644}a:hover{color:#3B4D33}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.r1{animation:rise .5s both}.r2{animation:rise .5s .08s both}.r3{animation:rise .5s .16s both}
+.sh{animation:sheet .45s cubic-bezier(.2,.9,.25,1) both}
+.ok{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}.tk{stroke-dasharray:40;animation:draw .45s .3s ease-out both}
+.sp{animation:spin .9s linear infinite}
+.pay{transition:transform .15s}.pay:active{transform:scale(.97)}
+.cp{transition:background .25s,border-color .25s}
+</style>
+
+<link rel="stylesheet" href="xb.css?v=20261212c"><script src="xb-motion.js?v=20261212c"></script><script src="xb-store.js?v=20261212c"></script>
+<script src="sound.js"></script>
+<script src="dc.js?v=20261212c"></script>
+</head><body>
+<template id="tpl">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F4F1EB; color: #1F1D1A; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif; padding: 62px 20px 0">
+<a href="Shop.html" style="display: inline-flex; align-items: center; gap: 2px; min-height: 44px; font-size: 17px; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>商店</a>
+<div class="r1" style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: 4px"><h1 style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 30px">購物車</h1><a href="Orders.html" style="font-size: 15px; font-weight: 600; text-decoration: none; padding: 8px 0">我的訂單</a></div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div class="r2" style="margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center"><span style="display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #EAE4D9; color: #8A8478"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><b style="font-size: 18px; font-weight: 600">購物車是空的</b><span style="font-size: 15px; color: #6E685E">藥瓶快用完了嗎？去商店補一些。</span><a href="Shop.html" style="display: grid; place-items: center; min-height: 48px; padding: 0 24px; margin-top: 6px; border-radius: 24px; background: #4F6644; color: #fff; font-size: 16px; font-weight: 600; text-decoration: none">去商店逛逛</a></div></sc-if>
+<sc-if value="{{ notEmpty }}" hint-placeholder-val="{{ true }}">
+<div class="r2" style="margin-top: 14px; max-height: 292px; overflow-y: auto; background: #fff; border-radius: 18px">
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #EFE9DF">
+<a href="{{ l.page }}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; color: #1F1D1A; text-decoration: none"><sc-if value="{{ l.img }}" hint-placeholder-val="{{ true }}"><img src="{{ l.img }}" alt="" style="flex: none; width: 56px; height: 44px; object-fit: contain"></sc-if><sc-if value="{{ l.noImg }}" hint-placeholder-val="{{ false }}"><span style="flex: none; display: grid; place-items: center; width: 56px; height: 44px; border-radius: 10px; background: #F3EFE7; font-size: 13px; font-weight: 700; color: #6B4E25">棉芯</span></sc-if>
+<span style="flex: 1; min-width: 0"><b style="display: block; font-size: 15px; font-weight: 600">{{ l.name }}</b><span style="font-size: 13px; color: #6E685E">{{ l.sub }}</span></span></a>
+<div role="group" aria-label="{{ l.qa }}" style="display: flex; align-items: center; border-radius: 16px; background: #F4F1EB">
+<button onClick="{{ l.dec }}" aria-label="{{ l.decAria }}" style="width: 34px; height: 34px; border: 0; background: none; font: inherit; font-size: 17px; cursor: pointer; color: #1F1D1A">−</button><b class="xb-roll" style="min-width: 14px; text-align: center; font-size: 14px">{{ l.q }}</b><button onClick="{{ l.inc }}" aria-label="增加" style="width: 34px; height: 34px; border: 0; background: none; font: inherit; font-size: 17px; cursor: pointer; color: #1F1D1A">+</button>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ notEmpty }}" hint-placeholder-val="{{ true }}">
+<button class="cp r3" onClick="{{ toggleCoupon }}" aria-pressed="{{ cpOn }}" style="{{ cpStyle }}">
+<span style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #F1E6D6; color: #6B4E25; font-family: 'Noto Serif TC', serif; font-weight: 700">折</span>
+<span style="flex: 1; text-align: left"><b style="display: block; font-size: 14.5px; font-weight: 600">藥瓶 9 折券</b><span style="font-size: 12px; color: #6E685E">用雲點換的，只折藥瓶</span></span>
+<span style="font-size: 13px; font-weight: 600; color: {{ cpColor }}">{{ cpLabel }}</span>
+</button>
+<div class="r3" style="margin-top: 12px; padding: 14px 16px; border-radius: 18px; background: #fff; font-size: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between"><span style="color: #6E685E">小計</span><span>{{ sub }}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #6E685E">折扣</span><span style="color: #3B4D33">{{ disc }}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #6E685E">運費</span><span>{{ ship }}</span></div>
+<div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #EFE9DF; font-size: 17px"><b>合計</b><b>{{ total }}</b></div>
+</div>
+<p class="r3" style="margin: 10px 4px 0; font-size: 13px; color: #6E685E">滿 NT$1,000 免運。數量減到 0 就會移除。價格暫定。</p>
+<a class="pay" href="Checkout.html" style="position: absolute; left: 20px; right: 20px; bottom: 44px; display: grid; place-items: center; min-height: 56px; border-radius: 28px; background: #1F1D1A; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none">去結帳・{{ total }}</a>
+</sc-if>
+<div style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #1F1D1A"></div>
+</div>
+</template>
+<div id="screen"></div>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { v: 0 }; }
+  renderVals() {
+    const S = window.XBS, st = S.get(), fmt = S.fmt, T = S.totals(st), L = S.lines(st);
+    const setQ = (id, q) => { S.setQ(id, q); this.setState({ v: this.state.v + 1 }); };
+    return {
+      empty: L.length === 0, notEmpty: L.length > 0,
+      lines: L.map(l => ({ name: l.name, sub: l.sub + '・' + fmt(l.price), img: l.img, noImg: !l.img, page: l.page, q: l.q, qa: l.name + ' 數量',
+        decAria: l.q === 1 ? '移除' + l.name : '減少', inc: () => setQ(l.id, l.q + 1), dec: () => setQ(l.id, l.q - 1) })),
+      sub: fmt(T.sub), disc: T.disc ? '−' + fmt(T.disc) : 'NT$0', ship: T.ship ? fmt(T.ship) : '免運', total: fmt(T.total),
+      cpOn: st.coupon ? 'true' : 'false', cpLabel: st.coupon ? '已套用' : '套用', cpColor: st.coupon ? '#3B4D33' : '#8A6A3A',
+      toggleCoupon: () => { S.setCoupon(!st.coupon); this.setState({ v: this.state.v + 1 }); },
+      cpStyle: 'display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:18px;font:inherit;color:#1F1D1A;cursor:pointer;border:2px ' + (st.coupon ? 'solid #4F6644' : 'dashed #CFC6B6') + ';background:' + (st.coupon ? '#F6F9F2' : '#fff')
+    };
+  }
+}
+
+dcMount(Component, {});
+</script>
+</body></html>

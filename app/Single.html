@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F4F1EB">
+<title>岫本・單款補充瓶</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1F1D1A;-webkit-tap-highlight-color:transparent}#screen{position:fixed;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}</style>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#4F6644}a:hover{color:#3B4D33}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ph{transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.r1{animation:rise .5s .1s both}.r2{animation:rise .5s .2s both}.r3{animation:rise .5s .3s both}
+.tab{transition:color .25s}
+.ul{transition:left .35s cubic-bezier(.2,.8,.2,1)}
+.opt{transition:border-color .25s,background .25s}
+.txt{transition:opacity .3s}
+.add{transition:transform .15s}.add:active{transform:scale(.97)}
+</style>
+
+<link rel="stylesheet" href="xb.css?v=20261212c"><script src="xb-motion.js?v=20261212c"></script><script src="xb-store.js?v=20261212c"></script>
+<script src="sound.js"></script>
+<script src="dc.js?v=20261212c"></script>
+</head><body>
+<template id="tpl">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F4F1EB; color: #1F1D1A; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 410px; overflow: hidden; border-radius: 0 0 36px 36px; background: linear-gradient(170deg, {{ tint1 }}, {{ tint2 }})">
+<span aria-hidden="true" style="position: absolute; left: -90px; top: 40px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(255,255,255,.75), rgba(255,255,255,.18) 70%)"></span>
+<sc-for list="{{ shots }}" as="p" hint-placeholder-count="4"><img src="{{ p.src }}" alt="{{ p.alt }}" style="{{ p.style }}"></sc-for>
+<a href="Shop.html" aria-label="返回商店" class="gb" style="position: absolute; left: 20px; top: 54px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #1F1D1A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+<button onClick="{{ fav }}" aria-label="{{ favAria }}" aria-pressed="{{ favOn }}" class="gb" style="position: absolute; right: 20px; top: 54px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; color: {{ favColor }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{ favFill }}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.5 3.4 5 6.8 5c2 0 3.4 1.1 5.2 3 1.8-1.9 3.2-3 5.2-3 3.4 0 5.2 3.5 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg></button>
+<dl class="r1" style="position: absolute; right: 22px; top: 122px; width: 108px; margin: 0">
+<sc-for list="{{ specs }}" as="s" hint-placeholder-count="4"><dt style="font-size: 13px; color: rgba(31,29,26,.55)">{{ s.k }}</dt><dd style="margin: 1px 0 12px; font-size: 16px; font-weight: 600">{{ s.v }}</dd></sc-for>
+</dl>
+<div class="r2" role="group" aria-label="數量" style="position: absolute; right: 20px; top: 338px; display: flex; align-items: center; height: 40px; border-radius: 12px; background: #4F6644; color: #fff; box-shadow: 0 8px 16px -8px rgba(47,70,40,.7)">
+<button onClick="{{ dec }}" aria-label="減少" style="width: 38px; height: 40px; border: 0; background: none; color: #fff; font: inherit; font-size: 20px; cursor: pointer">−</button><b class="xb-roll" style="min-width: 22px; text-align: center; font-size: 17px">{{ q }}</b><button onClick="{{ inc }}" aria-label="增加" style="width: 38px; height: 40px; border: 0; background: none; color: #fff; font: inherit; font-size: 20px; cursor: pointer">+</button>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 410px; bottom: 112px; overflow-y: auto; padding: 18px 20px 10px">
+<div class="r2" style="display: flex; align-items: flex-end; justify-content: space-between">
+<div><p style="margin: 0; font-size: 14px; color: #8A6A3A; letter-spacing: .04em">{{ no }}・{{ eff }}</p><h1 style="margin: 2px 0 0; font-size: 32px">{{ name }}</h1></div>
+<b style="font-size: 22px; color: #3B4D33">{{ unit }}</b>
+</div>
+<p class="r2" style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #6E685E">{{ line }}。每瓶 6 mL，正好一次 10 分鐘的份量。</p>
+<h2 class="r3" style="margin: 18px 0 10px; font-size: 17px">四款藥瓶</h2>
+<div class="r3" role="tablist" aria-label="選擇款式" style="display: flex; gap: 10px">
+<sc-for list="{{ tabs }}" as="b" hint-placeholder-count="4">
+<button role="tab" onClick="{{ b.pick }}" aria-selected="{{ b.on }}" aria-label="{{ b.label }}" style="{{ b.style }}"><img src="{{ b.img }}" alt="" style="height: 44px"><span style="font-size: 13px; font-weight: 600">{{ b.label }}</span></button>
+</sc-for>
+</div>
+<div class="r3" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px">
+<sc-for list="{{ packs }}" as="k" hint-placeholder-count="2">
+<button class="opt" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="{{ k.style }}"><b style="display: block; font-size: 15px; font-weight: 600">{{ k.t }}</b><span style="font-size: 14px; color: #6E685E">{{ k.p }}</span></button>
+</sc-for>
+</div>
+<p class="r3" style="margin: 10px 2px 0; font-size: 13px; color: #6E685E">價格暫定。配方為概念示意，非療效宣稱。</p>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; align-items: center; gap: 12px">
+<a href="Cart.html" aria-label="{{ cartAria }}" class="gb" style="position: relative; flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; color: #3B4D33"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span style="position: absolute; right: -4px; top: -4px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: #B4553F; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center"><b class="xb-roll">{{ n }}</b></span></a>
+<a class="add" href="Cart.html" onClick="{{ addCart }}" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border-radius: 18px; background: #3E5536; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 12px 22px -12px rgba(40,60,32,.8)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>加入購物車・{{ price }}</a>
+</div>
+<div style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #1F1D1A"></div>
+</div>
+</template>
+<div id="screen"></div>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p); let fav = []; try { fav = JSON.parse(localStorage.getItem('xiuben.fav') || '[]'); } catch (e) {}
+    this.state = { i: Math.max(0, Math.min(3, parseInt(p.i, 10) || 0)), k: 0, q: 1, fav }; }
+  renderVals() {
+    const B = [['No.01', '清嵐', '宣竅清息', '一呼一吸，如入山林', '#E4EDDC', '#C9DBBE'], ['No.02', '玉容', '養榮潤色', '由內而外，氣色自來', '#F1E3DD', '#DCC1B6'], ['No.03', '潤金', '潤肺生津', '金水相生，喉間回甘', '#F2E6D6', '#DCC3A1'], ['No.04', '棲月', '寧心安神', '一枕月色，緩緩入眠', '#ECE7DC', '#D6CBB4']];
+    const K = [['一瓶', 240], ['同款四瓶', 880]], s = this.state, b = B[s.i], S = window.XBS, fmt = n => 'NT$' + n.toLocaleString('en-US');
+    const favOn = s.fav.includes(s.i);
+    return {
+      tint1: b[4], tint2: b[5],
+      shots: B.map((x, i) => ({ src: 'img/bottle' + (i + 1) + '.webp', alt: x[0] + ' ' + x[1] + ' 藥瓶',
+        style: 'position:absolute;left:34px;top:108px;height:270px;filter:drop-shadow(0 26px 26px rgba(40,40,20,.28));transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1);opacity:' + (s.i === i ? 1 : 0) + ';transform:translateY(' + (s.i === i ? 0 : 18) + 'px) scale(' + (s.i === i ? 1 : .94) + ')' })),
+      specs: [{ k: '容量', v: '6 mL' }, { k: '一瓶', v: '用一次' }, { k: '時間', v: '10 分鐘' }, { k: '功效', v: b[2] }],
+      no: b[0], name: b[1], eff: b[2], line: b[3], unit: fmt(K[s.k][1]),
+      tabs: B.map((x, i) => ({ label: x[1], img: 'img/bottle' + (i + 1) + '.webp', on: s.i === i ? 'true' : 'false', pick: () => this.setState({ i }),
+        style: 'flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 6px;border-radius:16px;font:inherit;color:#1F1D1A;cursor:pointer;border:2px solid ' + (s.i === i ? '#4F6644' : 'transparent') + ';background:#fff' })),
+      packs: K.map((k, i) => ({ t: k[0], p: fmt(k[1]) + (i ? '（省 NT$80）' : ''), on: s.k === i ? 'true' : 'false', pick: () => this.setState({ k: i }),
+        style: 'padding:12px;border-radius:14px;font:inherit;color:#1F1D1A;text-align:left;cursor:pointer;border:2px solid ' + (s.k === i ? '#4F6644' : 'transparent') + ';background:#fff' })),
+      q: s.q, inc: () => this.setState({ q: Math.min(9, s.q + 1) }), dec: () => this.setState({ q: Math.max(1, s.q - 1) }),
+      price: fmt(K[s.k][1] * s.q),
+      n: S ? S.count() : 0, cartAria: '購物車，' + (S ? S.count() : 0) + ' 件',
+      favOn: favOn ? 'true' : 'false', favAria: favOn ? '取消收藏' : '收藏', favFill: favOn ? 'currentColor' : 'none', favColor: favOn ? '#B4553F' : '#1F1D1A',
+      fav: () => { const f = favOn ? s.fav.filter(x => x !== s.i) : s.fav.concat(s.i); try { localStorage.setItem('xiuben.fav', JSON.stringify(f)); } catch (e) {} this.setState({ fav: f }); },
+      addCart: () => { if (S) S.add('b' + s.i + (s.k ? 'x4' : ''), s.q); }
+    };
+  }
+}
+
+dcMount(Component, {});
+</script>
+</body></html>

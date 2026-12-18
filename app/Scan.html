@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F4F1EB">
+<title>岫本・掃描藥瓶</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1F1D1A;-webkit-tap-highlight-color:transparent}#screen{position:fixed;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}</style>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#fff}a:hover{color:#E3EBDC}
+@keyframes sweep{0%{top:8%;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:88%;opacity:0}}
+@keyframes corner{0%,100%{transform:scale(1)}50%{transform:scale(.94)}}
+@keyframes drift{0%,100%{transform:scale(1.12) translate(0,0)}50%{transform:scale(1.14) translate(-6px,4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.55}50%{opacity:1}}
+.frost{position:absolute;left:8px;right:8px;top:50%;bottom:8px;border-radius:10px;border-top:2px dashed rgba(255,255,255,.85);background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);animation:scanband 2.6s cubic-bezier(.45,0,.2,1) infinite alternate}
+@keyframes scanband{from{top:8px}to{top:62%}}
+.res{animation:resup .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes resup{from{opacity:0;transform:translateY(40px) scale(.96);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+.dotp{width:10px;height:10px;border-radius:50%;background:#B8E07A;animation:blink 1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.frost,.res{animation:none}}
+.vf{animation:corner 2.2s ease-in-out infinite}
+.cam{animation:drift 6s ease-in-out infinite}
+.hint{animation:blink 2.2s ease-in-out infinite}
+.btn{transition:transform .15s}.btn:active{transform:scale(.95)}
+</style>
+
+<link rel="stylesheet" href="xb.css?v=20261212c"><script src="xb-motion.js?v=20261212c"></script><script src="xb-store.js?v=20261212c"></script>
+<script src="sound.js"></script>
+<script src="dc.js?v=20261212c"></script>
+</head><body>
+<template id="tpl">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0E0C; color: #fff; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif">
+<sc-if value="{{ noCam }}" hint-placeholder-val="{{ true }}"><img class="cam" src="img/photo1.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(1.5px) brightness(.62)"></sc-if>
+<video id="camv" autoplay playsinline muted style="{{ vidStyle }}"></video>
+<div style="position: absolute; inset: 0; background: radial-gradient(56% 34% at 50% 44%, rgba(0,0,0,0) 0, rgba(0,0,0,.55) 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px">
+<a class="btn" href="{{ backHref }}" aria-label="返回" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.16); backdrop-filter: blur(10px)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+<b style="font-weight: 600; font-size: 17px">掃描藥瓶</b>
+<a class="btn" href="Home.html" aria-label="關閉，回到今天" style="display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+</div>
+<div class="vf" style="position: absolute; left: 70px; right: 70px; top: 230px; height: 250px">
+<span style="position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-left: 4px solid #fff; border-top: 4px solid #fff; border-radius: 18px 0 0 0"></span>
+<span style="position: absolute; right: 0; top: 0; width: 46px; height: 46px; border-right: 4px solid #fff; border-top: 4px solid #fff; border-radius: 0 18px 0 0"></span>
+<span style="position: absolute; left: 0; bottom: 0; width: 46px; height: 46px; border-left: 4px solid #fff; border-bottom: 4px solid #fff; border-radius: 0 0 0 18px"></span>
+<span style="position: absolute; right: 0; bottom: 0; width: 46px; height: 46px; border-right: 4px solid #fff; border-bottom: 4px solid #fff; border-radius: 0 0 18px 0"></span>
+<div class="frost" aria-hidden="true"></div>
+</div>
+<p class="hint" style="position: absolute; left: 0; right: 0; top: 498px; margin: 0; text-align: center; font-size: 16px; font-weight: 500">對準瓶蓋上的 QR code</p>
+<sc-if value="{{ msg }}" hint-placeholder-val="{{ false }}"><p role="status" style="position: absolute; left: 40px; right: 40px; top: 186px; margin: 0; padding: 8px 12px; border-radius: 14px; background: rgba(0,0,0,.55); text-align: center; font-size: 13px; line-height: 1.5">{{ msg }}</p></sc-if>
+<p style="position: absolute; left: 32px; right: 32px; top: 530px; margin: 0; text-align: center; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,.75)">每一瓶都有自己的 QR code，掃到哪一瓶，這次就用哪一瓶。</p>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 40px">
+<sc-if value="{{ found }}" hint-placeholder-val="{{ true }}">
+<div class="res" role="status" style="display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 24px; background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(255,255,255,.22), 0 16px 34px -12px rgba(0,0,0,.5)">
+<span style="flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: #fff"><img src="{{ fImg }}" alt="" style="height: 54px"></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; color: rgba(255,255,255,.75)">{{ fTag }}</span><b style="display: block; font-size: 20px; font-weight: 700">{{ fName }}</b><span style="display: block; font-size: 14px; color: #CFE3BF">{{ fEff }}</span></span>
+<a class="btn" href="{{ fHref }}" aria-label="用這瓶，下一步" style="flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(160deg, #9BC07F, #6E9A55); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 14px -4px rgba(0,0,0,.4)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+</div>
+</sc-if>
+<sc-if value="{{ looking }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 88px; border-radius: 24px; background: rgba(255,255,255,.12); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.18); font-size: 16px"><span class="dotp"></span>正在找瓶蓋上的圖案⋯</div>
+</sc-if>
+<p style="margin: 14px 0 8px; text-align: center; font-size: 14px; color: rgba(255,255,255,.82)">（原型）手邊沒有藥瓶？點一瓶</p>
+<div role="group" aria-label="模擬掃到哪一瓶" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px">
+<sc-for list="{{ picks }}" as="o" hint-placeholder-count="4">
+<button class="btn gd" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" aria-label="模擬掃到{{ o.name }}" style="display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 48px; border-radius: 16px; color: #fff; font: inherit; font-size: 14px; cursor: pointer; outline: {{ o.line }}"><img src="{{ o.img }}" alt="" style="height: 26px">{{ o.name }}</button>
+</sc-for>
+</div>
+<button class="btn" onClick="{{ used }}" style="display: block; min-height: 40px; margin: 2px auto -14px; border: 0; background: none; color: rgba(255,255,255,.72); font: inherit; font-size: 13px; cursor: pointer">（原型）模擬掃到用過的藥瓶</button>
+</div>
+<sc-if value="{{ showUsed }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,.5)"></div>
+<div role="alertdialog" aria-label="這瓶已經用過" style="position: absolute; left: 16px; right: 16px; bottom: 36px; padding: 22px 20px 14px; border-radius: 24px; background: #F4F1EB; color: #1F1D1A; animation: corner .01s, rise .35s cubic-bezier(.2,.8,.2,1) both">
+<div style="display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #F4E4DF; color: #B4553F; font-size: 24px; font-weight: 700">!</div>
+<b style="display: block; margin-top: 12px; font-size: 18px; font-weight: 600">這瓶已經用過了</b>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: #5E584F">No.01 清嵐 在 11 月 25 日 20:28 用過。每瓶的 QR code 只能掃一次，請換一瓶新的。空瓶可以寄回換雲點。</p>
+<a href="Shop.html" style="display: grid; place-items: center; min-height: 52px; margin-top: 16px; border-radius: 26px; background: #4F6644; color: #fff; font-size: 16px; font-weight: 500; text-decoration: none">去補貨</a>
+<button onClick="{{ close }}" style="width: 100%; min-height: 46px; margin-top: 4px; border: 0; background: none; font: inherit; font-size: 15px; color: #4F6644; cursor: pointer">換一瓶再掃</button>
+</div>
+</sc-if>
+<div style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #fff"></div>
+</div>
+</template>
+<div id="screen"></div>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { u: false, cam: false, msg: '', f: -1 }; }
+  componentDidMount(){
+    // 開不了相機（例如連著機器 Wi-Fi）：1.6 秒後示範掃到清嵐，流程才不會卡住
+    this.demo = setTimeout(() => { if (this.state.f < 0 && !this.state.cam) this.setState({ f: 0 }); }, 1600);
+    const md = navigator.mediaDevices;
+    if (!md || !md.getUserMedia) { this.setState({ msg: '這個瀏覽器開不了相機，先點下面的藥瓶模擬。' }); return; }
+    md.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }).then(st => {
+      this.st = st; const v = document.getElementById('camv'); if (!v) return;
+      v.srcObject = st; v.play().catch(() => {}); this.setState({ cam: true, msg: '' }); this.loadQR();
+    }).catch(() => this.setState({ msg: '沒有拿到相機權限。可以到設定允許相機，或先點下面的藥瓶模擬。' }));
+    addEventListener('pagehide', () => this.componentWillUnmount());
+  }
+  componentWillUnmount(){ clearInterval(this.iv); if (this.st) this.st.getTracks().forEach(t => t.stop()); }
+  loadQR(){
+    const go = () => { this.cv = document.createElement('canvas'); this.iv = setInterval(() => this.tick(), 250); };
+    if (window.jsQR) return go();
+    const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'; sc.onload = go; document.head.appendChild(sc);
+  }
+  tick(){
+    const v = document.getElementById('camv'); if (!v || v.readyState < 2 || this.state.u) return;
+    const w = 480, h = Math.round(w * v.videoHeight / v.videoWidth) || 270, c = this.cv; c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(v, 0, 0, w, h);
+    const r = window.jsQR(x.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); if (!r) return;
+    const m = /XIUBEN[^0-9]*0?([1-4])/i.exec(r.data);
+    if (m) { if (this.state.f !== m[1] - 1) { if (navigator.vibrate) navigator.vibrate(60); this.setState({ f: m[1] - 1, msg: '' }); } }
+    else if (this.state.msg !== '這不是岫本藥瓶的 QR code，換瓶蓋上的那個再掃一次。') this.setState({ msg: '這不是岫本藥瓶的 QR code，換瓶蓋上的那個再掃一次。' });
+  }
+  renderVals() {
+    const s = this.state, B = [['No.01', '清嵐', '宣竅清息'], ['No.02', '玉容', '養榮潤色'], ['No.03', '潤金', '潤肺生津'], ['No.04', '棲月', '寧心安神']], b = B[Math.max(0, s.f)];
+    return { backHref: /Who\.html/.test(document.referrer) ? 'Who.html' : 'Home.html', found: s.f >= 0, looking: s.f < 0, fImg: 'img/bottle' + (Math.max(0, s.f) + 1) + '.webp', fTag: s.cam ? '找到了・' + b[0] : '（示範）找到了・' + b[0], fName: b[1], fEff: b[2] + '・按 ＋ 用這瓶',
+      fHref: 'Found.html?scanned=' + encodeURIComponent(b[0] + ' ' + b[1]), picks: B.map((x, i) => ({ name: x[1], img: 'img/bottle' + (i + 1) + '.webp', on: s.f === i ? 'true' : 'false', line: s.f === i ? '2px solid #CFE3BF' : 'none', pick: () => this.setState({ f: i, msg: '' }) })),
+      showUsed: !!s.u, used: () => this.setState({ u: true }), close: () => this.setState({ u: false }), noCam: !s.cam, msg: s.msg,
+      vidStyle: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:' + (s.cam ? 'block' : 'none') };
+  }
+}
+
+dcMount(Component, {});
+</script>
+</body></html>

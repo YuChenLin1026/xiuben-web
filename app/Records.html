@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F4F1EB">
+<title>岫本・紀錄</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#1F1D1A;-webkit-tap-highlight-color:transparent}#screen{position:fixed;left:0;top:0;width:390px;height:844px;transform-origin:0 0;overflow:hidden}</style>
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:#4F6644}a:hover{color:#3B4D33}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r1{animation:rise .5s both}.r2{animation:rise .5s .08s both}.r3{animation:rise .5s .16s both}
+.bar{transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.knob{transition:left .35s cubic-bezier(.2,.8,.2,1)}
+.num{transition:opacity .3s}
+.row{transition:transform .15s}.row:active{transform:scale(.98)}
+</style>
+
+<link rel="stylesheet" href="xb.css?v=20261212c"><script src="xb-motion.js?v=20261212c"></script><script src="xb-store.js?v=20261212c"></script>
+<script src="sound.js"></script>
+<script src="dc.js?v=20261212c"></script>
+</head><body>
+<template id="tpl">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F4F1EB; color: #1F1D1A; font-family: -apple-system, 'SF Pro Text', 'Noto Sans TC', sans-serif; padding: 0">
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 88px; overflow-y: auto; box-sizing: border-box; padding: 62px 20px 20px">
+<div class="r1" style="display: flex; align-items: center; justify-content: space-between"><h1 style="margin: 0; font-size: 34px">紀錄</h1><button onClick="{{ swap }}" aria-label="{{ swAria }}" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 4px; border-radius: 20px; border: 0; background: rgba(255,255,255,.6); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 4px 12px -6px rgba(30,40,24,.3); font: inherit; font-size: 15px; font-weight: 600; color: #1F1D1A; cursor: pointer"><span style="display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: {{ pbg }}; color: {{ pfg }}; font-size: 14px; font-weight: 700">{{ pini }}</span>{{ pwho }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4F6644" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button></div>
+<div class="r2" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px">
+<div style="padding: 12px; border-radius: 16px; background: #fff"><span style="font-size: 12px; color: #6E685E">這週天數</span><b class="num xb-roll" style="display: block; font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 700">{{ times }}</b></div>
+<div style="padding: 12px; border-radius: 16px; background: #fff"><span style="font-size: 12px; color: #6E685E">總分鐘</span><b class="num xb-roll" style="display: block; font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 700">{{ mins }}</b></div>
+<div style="padding: 12px; border-radius: 16px; background: #fff"><span style="font-size: 12px; color: #6E685E">最常用</span><b class="num xb-roll" style="display: block; font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 700; margin-top: 4px">{{ top }}</b></div>
+</div>
+<div class="r2" style="margin-top: 10px; padding: 16px; border-radius: 18px; background: #fff">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #6E685E"><span>這週每天幾分鐘</span><span>11/23–11/29</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; align-items: end; height: 120px; margin-top: 12px" role="img" aria-label="{{ chartAria }}">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px">
+<div class="bar" style="{{ b.style }}"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 6px; text-align: center; font-size: 11px; color: #6E685E">
+<span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+</div>
+</div>
+<h2 class="r3" style="margin: 18px 0 8px; font-size: 13px; font-weight: 500; color: #6E685E; letter-spacing: 0.08em">最近</h2>
+<div class="r3" style="background: #fff; border-radius: 18px; overflow: hidden">
+<sc-for list="{{ logs }}" as="l" hint-placeholder-count="3">
+<a class="row" href="{{ l.href }}" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #EFE9DF; color: #1F1D1A; text-decoration: none">
+<img src="{{ l.img }}" alt="" style="width: 34px">
+<span style="flex: 1"><b style="display: block; font-weight: 500; font-size: 15px">{{ l.title }}</b><span style="font-size: 12.5px; color: #6E685E">{{ l.sub }}</span></span>
+<span style="font-size: 12px; padding: 4px 10px; border-radius: 12px; background: #EEF2E8; color: #3B4D33">{{ l.feel }}</span>
+</a>
+</sc-for>
+</div>
+</div>
+<nav aria-label="主要分頁" class="xb-nav">
+<span class="bar" aria-hidden="true"><span class="bg"></span></span><span class="dot" aria-hidden="true"></span>
+<a href="Home.html"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9.5 20v-5h5v5"/></svg></span><span class="nl">今天</span></a>
+<a href="Records.html" aria-current="page"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2.5"/><path d="M8 2.5v3M16 2.5v3M4 9.5h16M8 14h4M8 17.5h7"/></svg></span><span class="nl">紀錄</span></a>
+<a href="Scan.html" class="scan"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></svg></span><span class="nl">掃描</span></a>
+<a href="Achieve.html"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7.5 5-2.5 5 2.5-1.5-7.5"/></svg></span><span class="nl">成就</span></a>
+<a href="Shop.html"><span class="ni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="nl">商店</span></a>
+</nav>
+<div style="position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #1F1D1A"></div>
+</div>
+</template>
+<div id="screen"></div>
+<script>
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { who: 0 }; }
+  renderVals() {
+    const P = window.XBS.person(), today = 3, vals = P.week.map(v => v * 10), n = P.week.filter(Boolean).length, max = 10;
+    return {
+      pini: P.ini, pwho: P.who, pbg: P.bg, pfg: P.fg, swAria: '現在看' + P.who + '的資料，點一下切換',
+      swap: () => { if (!window.XBS.kidBound()) { location.href = 'Family.html'; return; } window.XBS.setProfile(P.id === 'me' ? 'kid' : 'me'); this.setState({ v: (this.state.v || 0) + 1 }); },
+      times: n, mins: n * 10, top: P.top,
+      chartAria: '這週每天使用分鐘：' + vals.join('、'),
+      bars: vals.map((v, i) => ({ style: 'width:100%;max-width:26px;border-radius:7px;height:' + Math.max(6, (v / max) * 100) + '%;background:' + (v ? (i === today ? '#4F6644' : '#A9BC9C') : '#ECE6DB') })),
+      logs: P.logs.map(l => { const b = XBS.BOTTLES[l[0]]; return { href: 'Member.html?m=' + P.id, img: b.img, title: b.no + ' ' + b.name, sub: l[1] + '・10 分鐘', feel: l[2] }; })
+    };
+  }
+}
+
+dcMount(Component, {});
+</script>
+</body></html>
